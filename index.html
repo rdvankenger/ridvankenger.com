@@ -1,7 +1,823 @@
-ridvankenger.com/
-├── index.html
-├── assets/
-│   ├── RIDVAN_KENGER_CV_TR.pdf
-│   └── RIDVAN_KENGER_CV_ENG.pdf
-└── games/
-    └── yorunge-kilidi.html
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rıdvan Kenger — Uygulama Operasyonları, Otomasyon & Bağımsız Oyunlar</title>
+  <meta name="description" content="Rıdvan Kenger kişisel portfolyosu: 10+ yıl BT sistem ve uygulama operasyonları deneyimi, otomasyon projeleri ve bağımsız HTML5/mobil oyunlar." />
+  <style>
+    :root {
+      --bg: #0b111e;
+      --bg-elev: #111b2e;
+      --bg-card: #152238;
+      --text: #e6edf7;
+      --text-muted: #9fb0c9;
+      --border: rgba(159, 176, 201, 0.16);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --gold: #f5b942;
+      --shadow: 0 14px 36px rgba(2, 6, 15, 0.45);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f3f6fb;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --text: #0f1c33;
+      --text-muted: #4b5d78;
+      --border: rgba(15, 28, 51, 0.12);
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --gold: #b45309;
+      --shadow: 0 10px 28px rgba(15, 28, 51, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.11), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(245, 185, 66, 0.06), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1060px, 92vw);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-size: 1.02rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn, .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover, .chip-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06101d;
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .hero {
+      padding: 72px 0 48px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.25rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 1.06rem;
+      max-width: 60ch;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h2 {
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .stat {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.28rem;
+      color: var(--accent);
+    }
+
+    .stat span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    section { padding: 52px 0; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .badge {
+      align-self: flex-start;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge-gold {
+      background: rgba(245, 185, 66, 0.14);
+      color: var(--gold);
+    }
+
+    .card h3 { font-size: 1.15rem; }
+    .card p { color: var(--text-muted); font-size: 0.93rem; flex: 1; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .cv-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 20px;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .timeline-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .timeline-role { font-weight: 700; }
+    .timeline-period {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      color: var(--accent);
+    }
+
+    .timeline-org {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item ul {
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .timeline-item li + li { margin-top: 4px; }
+
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .edu-row {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edu-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .edu-row strong { display: block; font-size: 0.94rem; }
+    .edu-row span { font-size: 0.85rem; color: var(--text-muted); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 46px;
+      margin-top: 24px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover, .footer-links button:hover { color: var(--text); }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    dialog {
+      margin: auto;
+      width: min(640px, 92vw);
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    dialog::backdrop {
+      background: rgba(3, 7, 18, 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-body p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .cv-layout { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>Rıdvan Kenger</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#projects" data-i18n="nav_projects">Projeler &amp; Oyunlar</a>
+        <a href="#cv" data-i18n="nav_cv">Deneyim &amp; CV</a>
+        <a href="#contact" data-i18n="nav_contact">İletişim</a>
+      </nav>
+      <div class="controls">
+        <button class="chip-btn" id="langToggle" type="button" aria-label="Toggle language">EN</button>
+        <button class="chip-btn" id="themeToggle" type="button" aria-label="Toggle theme">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <div>
+        <div class="eyebrow" data-i18n="eyebrow">Uygulama Operasyonları • Otomasyon • Bağımsız Oyunlar</div>
+        <h1 data-i18n="hero_title">Sistem güvenilirliği, veri otomasyonu ve tek dokunuşluk oyunlar.</h1>
+        <p class="hero-sub" data-i18n="hero_sub">
+          Telekomünikasyon, BT sistem destek, yazılım test ve operasyonel süreç yönetiminde 10 yılı aşkın deneyime sahibim. İşletme altyapısını teknik otomasyonlarla birleştiriyor; boş zamanlarımda tarayıcı ve mobil mağaza odaklı oyunlar geliştiriyorum.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary" data-i18n="cta_games">Oyun &amp; Projeleri Gör</a>
+          <a id="cvDownloadBtn" href="assets/RIDVAN_KENGER_CV_TR.pdf" download class="btn" data-i18n="cta_cv">CV İndir (PDF)</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Özet metrikler">
+        <h2 data-i18n="summary_title">Öne Çıkan Özet</h2>
+        <div class="stat-grid">
+          <div class="stat">
+            <strong>10+ Yıl</strong>
+            <span data-i18n="stat_exp">BT &amp; Operasyon</span>
+          </div>
+          <div class="stat">
+            <strong>5.000+</strong>
+            <span data-i18n="stat_users">Bayi &amp; Kurumsal Kullanıcı</span>
+          </div>
+          <div class="stat">
+            <strong>MBA</strong>
+            <span data-i18n="stat_edu">İstanbul Üniversitesi</span>
+          </div>
+          <div class="stat">
+            <strong>TR / EN</strong>
+            <span data-i18n="stat_lang">İngilizce (İyi Okuma/Yazma)</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="projects" class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" data-i18n="projects_title">Oyunlar &amp; Teknik Projeler</h2>
+          <p class="section-desc" data-i18n="projects_desc">Bağımsız oyun prototipleri ve operasyonel otomasyon odaklı çalışma alanları.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filtreler">
+          <button class="chip-btn active" data-filter="all" data-i18n="filter_all">Tümü</button>
+          <button class="chip-btn" data-filter="games" data-i18n="filter_games">Oyunlar</button>
+          <button class="chip-btn" data-filter="tech" data-i18n="filter_tech">Teknik Projeler</button>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card" data-category="games">
+          <span class="badge badge-gold" data-i18n="badge_game">Oyun Prototipi</span>
+          <h3>Yörünge Kilidi</h3>
+          <p data-i18n="game_desc">
+            Merkezdeki halkanın etrafında dönen küreyi hedef yay içinde yakalamaya dayalı tek dokunuşluk refleks ve zamanlama oyunu. Kombo sistemi, ses efektleri ve yerel en iyi skor kaydı içerir.
+          </p>
+          <div class="tags">
+            <span class="tag">HTML5 Canvas</span>
+            <span class="tag">Arcade</span>
+            <span class="tag">Play / App Store Hazırlığı</span>
+          </div>
+          <div class="card-actions">
+            <a href="games/yorunge-kilidi.html" class="btn btn-primary" data-i18n="play_browser">Tarayıcıda Oyna</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="tech">
+          <span class="badge" data-i18n="badge_tech">Otomasyon</span>
+          <h3 data-i18n="proj_rpa_title">RPA &amp; Rutin Süreç Otomasyonu</h3>
+          <p data-i18n="proj_rpa_desc">
+            Tekrarlayan operasyonel adımları ve bayi erişim/APN problemlerini azaltmaya yönelik robotik süreç otomasyonları; iş birimleri için kullanım dokümantasyonu ve SOP hazırlığı.
+          </p>
+          <div class="tags">
+            <span class="tag">RPA</span>
+            <span class="tag">Python</span>
+            <span class="tag">SOP</span>
+          </div>
+        </article>
+
+        <article class="card" data-category="tech">
+          <span class="badge" data-i18n="badge_tech">Veri &amp; İzleme</span>
+          <h3 data-i18n="proj_data_title">Log Analitiği &amp; Veri Tabanı Raporlama</h3>
+          <p data-i18n="proj_data_desc">
+            Splunk ve SolarWinds üzerinden proaktif alarm/log takibi; PostgreSQL ve SQL Server odaklı veri kontrolleri, SLA uyumlu problem yönetimi ve SAP entegrasyon desteği.
+          </p>
+          <div class="tags">
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">SQL Server</span>
+            <span class="tag">Splunk</span>
+            <span class="tag">SAP</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="cv" class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" data-i18n="cv_title">İş Tecrübesi &amp; Eğitim</h2>
+          <p class="section-desc" data-i18n="cv_desc">CV belgelerinden derlenen güncel kariyer ve akademik özet.</p>
+        </div>
+      </div>
+
+      <div class="cv-layout">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-top">
+              <span class="timeline-role" data-i18n="exp1_role">Uygulama Operasyonları Uzmanı</span>
+              <span class="timeline-period">2024 –</span>
+            </div>
+            <div class="timeline-org">Turkcell Global Bilgi</div>
+            <ul>
+              <li data-i18n="exp1_b1">Kurumsal uygulamalara L1.5 destek; finans ekipleriyle kapanış ve cut-off dönemlerinde hızlı çözüm.</li>
+              <li data-i18n="exp1_b2">Problem kayıtlarının uçtan uca takibi, RPA ile rutin işlerin otomasyonu ve SAP ekran desteği.</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-top">
+              <span class="timeline-role" data-i18n="exp2_role">Sistem Uzmanı</span>
+              <span class="timeline-period">2015 – 2024</span>
+            </div>
+            <div class="timeline-org">Turkcell Global Bilgi</div>
+            <ul>
+              <li data-i18n="exp2_b1">5.000+ bayi ve kurumsal kullanıcıya L1/L2 SLA odaklı destek; PRUVA ve EPOS perakende sistemleri.</li>
+              <li data-i18n="exp2_b2">Splunk &amp; SolarWinds log analizi, Fortinet/Cisco güvenlik duvarı ve VPN yönetimi, Active Directory ve SAP stok/sipariş takibi.</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-top">
+              <span class="timeline-role" data-i18n="exp3_role">Yazılım Test Uzmanı</span>
+              <span class="timeline-period">2012 – 2014</span>
+            </div>
+            <div class="timeline-org">Erlab Tech Software</div>
+            <ul>
+              <li data-i18n="exp3_b1">Canlı öncesi test senaryoları, hata raporlama, müşteri eğitimleri ve teslim sonrası teknik destek.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="side-stack">
+          <div class="card">
+            <h3 data-i18n="edu_title">Eğitim</h3>
+            <div class="edu-row">
+              <strong data-i18n="edu1_deg">İşletme Yöneticiliği (Yüksek Lisans / MBA)</strong>
+              <span>İstanbul Üniversitesi • 2022 – 2024</span>
+            </div>
+            <div class="edu-row">
+              <strong data-i18n="edu2_deg">İşletme (Lisans)</strong>
+              <span>Anadolu Üniversitesi • 2016 – 2019</span>
+            </div>
+            <div class="edu-row">
+              <strong data-i18n="edu3_deg">Bilgisayar Teknolojileri ve Programlama (Ön Lisans)</strong>
+              <span>Dumlupınar Üniversitesi • 2008 – 2011</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 data-i18n="skills_title">Yetkinlikler &amp; Kurslar</h3>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">SQL Server</span>
+              <span class="tag">Linux A-Z</span>
+              <span class="tag">Data Science &amp; AI</span>
+              <span class="tag">RPA</span>
+              <span class="tag">Splunk</span>
+              <span class="tag">SolarWinds</span>
+              <span class="tag">Fortinet / Cisco</span>
+              <span class="tag">Active Directory</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container footer-row">
+      <div>
+        <strong>Rıdvan Kenger</strong> • <span data-i18n="footer_note">Kişisel Portfolyo &amp; Oyun Vitrini</span>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:rdvankenger@gmail.com">rdvankenger@gmail.com</a>
+        <a href="https://linkedin.com/in/ridvankenger" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <button type="button" class="link-btn" id="openPrivacy" data-i18n="privacy_link">Gizlilik Politikası</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="privacyModal" aria-labelledby="privacyTitle">
+    <div class="modal-head">
+      <h3 id="privacyTitle" data-i18n="privacy_title">Gizlilik Politikası</h3>
+      <button type="button" class="chip-btn" id="closePrivacy">✕</button>
+    </div>
+    <div class="modal-body">
+      <p data-i18n="privacy_p1">
+        Bu web sitesi (ridvankenger.com) ve barındırılan oyun prototipleri ziyaretçilerden zorunlu olmayan kişisel veri toplamaz. Oyunlardaki skor ve tema/dil tercihleri yalnızca tarayıcınızdaki yerel depolama (localStorage) alanında tutulur.
+      </p>
+      <p data-i18n="privacy_p2">
+        İleride Google Play Store veya App Store sürümlerinde reklam ya da analitik SDK entegre edilirse ilgili bilgilendirme bu sayfa ve mağaza veri güvenliği bildirimlerinde güncellenecektir. İletişim: rdvankenger@gmail.com
+      </p>
+    </div>
+  </dialog>
+
+  <script>
+    const translations = {
+      tr: {
+        nav_projects: "Projeler & Oyunlar",
+        nav_cv: "Deneyim & CV",
+        nav_contact: "İletişim",
+        eyebrow: "Uygulama Operasyonları • Otomasyon • Bağımsız Oyunlar",
+        hero_title: "Sistem güvenilirliği, veri otomasyonu ve tek dokunuşluk oyunlar.",
+        hero_sub: "Telekomünikasyon, BT sistem destek, yazılım test ve operasyonel süreç yönetiminde 10 yılı aşkın deneyime sahibim. İşletme altyapısını teknik otomasyonlarla birleştiriyor; boş zamanlarımda tarayıcı ve mobil mağaza odaklı oyunlar geliştiriyorum.",
+        cta_games: "Oyun & Projeleri Gör",
+        cta_cv: "CV İndir (PDF)",
+        summary_title: "Öne Çıkan Özet",
+        stat_exp: "BT & Operasyon",
+        stat_users: "Bayi & Kurumsal Kullanıcı",
+        stat_edu: "İstanbul Üniversitesi",
+        stat_lang: "İngilizce (İyi Okuma/Yazma)",
+        projects_title: "Oyunlar & Teknik Projeler",
+        projects_desc: "Bağımsız oyun prototipleri ve operasyonel otomasyon odaklı çalışma alanları.",
+        filter_all: "Tümü",
+        filter_games: "Oyunlar",
+        filter_tech: "Teknik Projeler",
+        badge_game: "Oyun Prototipi",
+        game_desc: "Merkezdeki halkanın etrafında dönen küreyi hedef yay içinde yakalamaya dayalı tek dokunuşluk refleks ve zamanlama oyunu. Kombo sistemi, ses efektleri ve yerel en iyi skor kaydı içerir.",
+        play_browser: "Tarayıcıda Oyna",
+        badge_tech: "Otomasyon",
+        proj_rpa_title: "RPA & Rutin Süreç Otomasyonu",
+        proj_rpa_desc: "Tekrarlayan operasyonel adımları ve bayi erişim/APN problemlerini azaltmaya yönelik robotik süreç otomasyonları; iş birimleri için kullanım dokümantasyonu ve SOP hazırlığı.",
+        proj_data_title: "Log Analitiği & Veri Tabanı Raporlama",
+        proj_data_desc: "Splunk ve SolarWinds üzerinden proaktif alarm/log takibi; PostgreSQL ve SQL Server odaklı veri kontrolleri, SLA uyumlu problem yönetimi ve SAP entegrasyon desteği.",
+        cv_title: "İş Tecrübesi & Eğitim",
+        cv_desc: "CV belgelerinden derlenen güncel kariyer ve akademik özet.",
+        exp1_role: "Uygulama Operasyonları Uzmanı",
+        exp1_b1: "Kurumsal uygulamalara L1.5 destek; finans ekipleriyle kapanış ve cut-off dönemlerinde hızlı çözüm.",
+        exp1_b2: "Problem kayıtlarının uçtan uca takibi, RPA ile rutin işlerin otomasyonu ve SAP ekran desteği.",
+        exp2_role: "Sistem Uzmanı",
+        exp2_b1: "5.000+ bayi ve kurumsal kullanıcıya L1/L2 SLA odaklı destek; PRUVA ve EPOS perakende sistemleri.",
+        exp2_b2: "Splunk & SolarWinds log analizi, Fortinet/Cisco güvenlik duvarı ve VPN yönetimi, Active Directory ve SAP stok/sipariş takibi.",
+        exp3_role: "Yazılım Test Uzmanı",
+        exp3_b1: "Canlı öncesi test senaryoları, hata raporlama, müşteri eğitimleri ve teslim sonrası teknik destek.",
+        edu_title: "Eğitim",
+        edu1_deg: "İşletme Yöneticiliği (Yüksek Lisans / MBA)",
+        edu2_deg: "İşletme (Lisans)",
+        edu3_deg: "Bilgisayar Teknolojileri ve Programlama (Ön Lisans)",
+        skills_title: "Yetkinlikler & Kurslar",
+        footer_note: "Kişisel Portfolyo & Oyun Vitrini",
+        privacy_link: "Gizlilik Politikası",
+        privacy_title: "Gizlilik Politikası",
+        privacy_p1: "Bu web sitesi (ridvankenger.com) ve barındırılan oyun prototipleri ziyaretçilerden zorunlu olmayan kişisel veri toplamaz. Oyunlardaki skor ve tema/dil tercihleri yalnızca tarayıcınızdaki yerel depolama (localStorage) alanında tutulur.",
+        privacy_p2: "İleride Google Play Store veya App Store sürümlerinde reklam ya da analitik SDK entegre edilirse ilgili bilgilendirme bu sayfa ve mağaza veri güvenliği bildirimlerinde güncellenecektir. İletişim: rdvankenger@gmail.com",
+        cvHref: "assets/RIDVAN_KENGER_CV_TR.pdf",
+        toggleLabel: "EN"
+      },
+      en: {
+        nav_projects: "Projects & Games",
+        nav_cv: "Experience & CV",
+        nav_contact: "Contact",
+        eyebrow: "Application Operations • Automation • Indie Games",
+        hero_title: "System reliability, data automation, and one-tap games.",
+        hero_sub: "Over 10 years of experience across telecommunications, IT system support, software testing, and operational process management. Combining business foundations with technical automation while building browser and mobile-ready games.",
+        cta_games: "Explore Games & Projects",
+        cta_cv: "Download CV (PDF)",
+        summary_title: "At a Glance",
+        stat_exp: "IT & Operations",
+        stat_users: "Dealer & Enterprise Users",
+        stat_edu: "Istanbul University",
+        stat_lang: "English (Good Read/Write)",
+        projects_title: "Games & Technical Projects",
+        projects_desc: "Indie game prototypes and operational automation focus areas.",
+        filter_all: "All",
+        filter_games: "Games",
+        filter_tech: "Tech Projects",
+        badge_game: "Game Prototype",
+        game_desc: "One-tap reflex and timing arcade game where you lock onto a rotating orb inside a target arc. Includes combos, synthesized audio, and local best score persistence.",
+        play_browser: "Play in Browser",
+        badge_tech: "Automation",
+        proj_rpa_title: "RPA & Routine Process Automation",
+        proj_rpa_desc: "Robotic process automation to reduce repetitive operational tasks and recurring dealer APN/connectivity issues, supported by user guides and SOPs.",
+        proj_data_title: "Log Analytics & Database Reporting",
+        proj_data_desc: "Proactive monitoring via Splunk and SolarWinds, PostgreSQL and SQL Server checks, SLA-driven problem management, and SAP integration support.",
+        cv_title: "Work Experience & Education",
+        cv_desc: "Career and academic summary sourced from CV documents.",
+        exp1_role: "Application Operations Specialist",
+        exp1_b1: "L1.5 support for enterprise applications; close coordination with Finance during month-end closing and cut-off windows.",
+        exp1_b2: "End-to-end incident/problem tracking, RPA task automation, and remote SAP troubleshooting.",
+        exp2_role: "System Specialist",
+        exp2_b1: "SLA-driven L1/L2 support for 5,000+ dealers and enterprise users across PRUVA and EPOS retail systems.",
+        exp2_b2: "Splunk & SolarWinds log analysis, Fortinet/Cisco firewall and VPN management, Active Directory, and SAP inventory/order monitoring.",
+        exp3_role: "Software Testing Specialist",
+        exp3_b1: "Pre-release test scenarios, defect reporting, client training, and post-delivery support.",
+        edu_title: "Education",
+        edu1_deg: "Master of Business Management (MBA)",
+        edu2_deg: "Bachelor of Business",
+        edu3_deg: "Computer Technologies & Programming (Associate)",
+        skills_title: "Skills & Certifications",
+        footer_note: "Personal Portfolio & Game Showcase",
+        privacy_link: "Privacy Policy",
+        privacy_title: "Privacy Policy",
+        privacy_p1: "This website (ridvankenger.com) and its hosted game prototypes do not collect non-essential personal data. Scores, theme, and language preferences remain in your browser's localStorage.",
+        privacy_p2: "If ads or analytics SDKs are added in future Google Play Store or App Store releases, this page and store disclosures will be updated accordingly. Contact: rdvankenger@gmail.com",
+        cvHref: "assets/RIDVAN_KENGER_CV_ENG.pdf",
+        toggleLabel: "TR"
+      }
+    };
+
+    const htmlEl = document.documentElement;
+    const savedTheme = localStorage.getItem("rk_theme") || "dark";
+    const savedLang = localStorage.getItem("rk_lang") || "tr";
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      localStorage.setItem("rk_theme", theme);
+      document.getElementById("themeToggle").textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+
+    function applyLang(lang) {
+      const dict = translations[lang] || translations.tr;
+      htmlEl.setAttribute("lang", lang);
+      localStorage.setItem("rk_lang", lang);
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      const cvBtn = document.getElementById("cvDownloadBtn");
+      cvBtn.setAttribute("href", dict.cvHref);
+      document.getElementById("langToggle").textContent = dict.toggleLabel;
+    }
+
+    applyTheme(savedTheme);
+    applyLang(savedLang);
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      const next = htmlEl.getAttribute("lang") === "tr" ? "en" : "tr";
+      applyLang(next);
+    });
+
+    document.querySelectorAll(".filters .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-filter");
+        document.querySelectorAll(".filters .chip-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".cards-grid .card").forEach((card) => {
+          const cat = card.getAttribute("data-category");
+          card.style.display = (filter === "all" || cat === filter) ? "flex" : "none";
+        });
+      });
+    });
+
+    const modal = document.getElementById("privacyModal");
+    document.getElementById("openPrivacy").addEventListener("click", () => modal.showModal());
+    document.getElementById("closePrivacy").addEventListener("click", () => modal.close());
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.close();
+    });
+  </script>
+</body>
+</html>
