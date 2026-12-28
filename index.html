@@ -54,21 +54,33 @@
 </head>
 <body>
   <header>
-    <div class="container nav">
-      <a href="#" class="brand">
-        <span class="brand-dot"></span>
-        <span>Rıdvan Kenger</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#projects" data-i18n="nav_projects">Projeler &amp; Oyunlar</a>
-        <a href="#cv" data-i18n="nav_cv">Deneyim &amp; CV</a>
-        <a href="#contact" data-i18n="nav_contact">İletişim</a>
-      </nav>
-      <div class="controls">
-        <button class="chip-btn" id="langToggle" type="button" aria-label="Toggle language">EN</button>
-        <button class="chip-btn" id="themeToggle" type="button" aria-label="Toggle theme">☀️</button>
-      </div>
+<header class="site-header">
+  <div class="container nav-bar">
+    <a href="#" class="brand">
+      <span class="brand-mark">RK</span>
+      <span>Rıdvan Kenger</span>
+    </a>
+
+    <nav class="nav-menu" aria-label="Primary">
+      <a href="#projects" data-i18n="nav_projects">Projeler &amp; Oyunlar</a>
+      <a href="#cv" data-i18n="nav_cv">Deneyim &amp; CV</a>
+      <a href="#contact" data-i18n="nav_contact">İletişim</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="lang-pill" id="langToggle" type="button" aria-label="Toggle language">EN</button>
+      <a id="cvDownloadBtn" href="assets/RIDVAN_KENGER_CV_TR.pdf" download class="cta-pill" data-i18n="cta_cv">CV İndir</a>
+      <button class="theme-circle" id="themeToggle" type="button" aria-label="Toggle theme">☀️</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="mobileDrawer">☰</button>
     </div>
+  </div>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile" hidden>
+    <a href="#projects" data-i18n="nav_projects">Projeler &amp; Oyunlar</a>
+    <a href="#cv" data-i18n="nav_cv">Deneyim &amp; CV</a>
+    <a href="#contact" data-i18n="nav_contact">İletişim</a>
+  </nav>
+</header>
   </header>
 
   <main>
