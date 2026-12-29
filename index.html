@@ -17,9 +17,9 @@
       --accent-soft: rgba(56, 189, 248, 0.14);
       --gold: #f5b942;
       --shadow: 0 14px 36px rgba(2, 6, 15, 0.45);
-      --track-bg: rgba(8, 15, 30, 0.72);
-      --glider-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(14, 165, 233, 0.14));
-      --ripple-color: rgba(56, 189, 248, 0.52);
+      --track-bg: rgba(8, 15, 30, 0.78);
+      --glider-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.34), rgba(14, 165, 233, 0.16));
+      --ripple-color: rgba(56, 189, 248, 0.65);
     }
 
     html[data-theme="light"] {
@@ -33,9 +33,9 @@
       --accent-soft: rgba(2, 132, 199, 0.1);
       --gold: #b45309;
       --shadow: 0 10px 28px rgba(15, 28, 51, 0.08);
-      --track-bg: rgba(226, 234, 246, 0.85);
-      --glider-bg: linear-gradient(135deg, rgba(2, 132, 199, 0.2), rgba(56, 189, 248, 0.14));
-      --ripple-color: rgba(2, 132, 199, 0.42);
+      --track-bg: rgba(226, 234, 246, 0.9);
+      --glider-bg: linear-gradient(135deg, rgba(2, 132, 199, 0.24), rgba(56, 189, 248, 0.16));
+      --ripple-color: rgba(2, 132, 199, 0.52);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -97,7 +97,7 @@
       font-weight: 800;
     }
 
-    /* Su zemini + kayan aktif/hover zemin + dalga halkaları */
+    /* Su zemini + fizik tabanlı yaylanan glider + katmanlı dalga halkaları */
     .water-nav {
       position: relative;
       display: inline-flex;
@@ -106,43 +106,47 @@
       border-radius: 999px;
       background: var(--track-bg);
       border: 1px solid var(--border);
-      box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.25);
-      overflow: hidden;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.32);
       isolation: isolate;
+    }
+
+    .water-surface {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
     }
 
     .water-glider {
       position: absolute;
       top: 5px;
-      left: 5px;
+      left: 0;
       height: calc(100% - 10px);
       width: 0;
       border-radius: 999px;
       background: var(--glider-bg);
-      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
       box-shadow:
-        0 0 18px color-mix(in srgb, var(--accent) 28%, transparent),
-        inset 0 0 10px rgba(255, 255, 255, 0.14);
+        0 0 22px color-mix(in srgb, var(--accent) 36%, transparent),
+        inset 0 1px 10px rgba(255, 255, 255, 0.2);
       pointer-events: none;
-      z-index: 0;
+      z-index: 1;
       opacity: 0;
-      transition:
-        transform 0.36s cubic-bezier(0.22, 1.28, 0.36, 1),
-        width 0.36s cubic-bezier(0.22, 1.28, 0.36, 1),
-        opacity 0.2s ease;
+      will-change: transform, width;
     }
 
     .water-nav a {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       padding: 8px 16px;
       border-radius: 999px;
       font-size: 0.9rem;
       font-weight: 500;
       color: var(--text-muted);
       white-space: nowrap;
-      overflow: hidden;
-      transition: color 0.2s ease, transform 0.18s ease;
+      transition: color 0.18s ease, transform 0.16s ease;
     }
 
     .water-nav a:hover,
@@ -152,28 +156,36 @@
     }
 
     .water-nav a:active {
-      transform: scale(0.97);
+      transform: scale(0.95);
     }
 
     .water-ripple {
       position: absolute;
       border-radius: 999px;
       pointer-events: none;
-      z-index: 2;
-      transform: translate(-50%, -50%) scale(0.15);
-      border: 1.5px solid var(--ripple-color);
-      background: radial-gradient(circle, var(--ripple-color) 0%, transparent 72%);
-      animation: waterRipple 0.78s cubic-bezier(0.16, 0.88, 0.32, 1) forwards;
+      transform: translate(-50%, -50%) scale(0.1);
+      border: 2px solid var(--ripple-color);
+      background: radial-gradient(circle, var(--ripple-color) 0%, rgba(56, 189, 248, 0.12) 45%, transparent 75%);
+      animation: waterRipple 0.92s cubic-bezier(0.12, 0.85, 0.28, 1) forwards;
+    }
+
+    .water-ripple.ring-secondary {
+      border-width: 1px;
+      animation-duration: 1.15s;
+      animation-delay: 0.06s;
     }
 
     @keyframes waterRipple {
       0% {
-        opacity: 0.9;
-        transform: translate(-50%, -50%) scale(0.15);
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(0.1);
+      }
+      65% {
+        opacity: 0.45;
       }
       100% {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(3.4);
+        transform: translate(-50%, -50%) scale(4.4);
       }
     }
 
@@ -376,6 +388,7 @@
       </a>
 
       <nav class="water-nav" id="waterNav" aria-label="Primary">
+        <span class="water-surface" id="waterSurface" aria-hidden="true"></span>
         <span class="water-glider" id="waterGlider" aria-hidden="true"></span>
         <a href="index.html" class="active" data-i18n="nav_home">Ben Kimim?</a>
         <a href="egitim-kariyer.html" data-i18n="nav_career">Kariyer Hayatım</a>
@@ -498,59 +511,128 @@
 
     const htmlEl = document.documentElement;
     const waterNav = document.getElementById("waterNav");
+    const waterSurface = document.getElementById("waterSurface");
     const waterGlider = document.getElementById("waterGlider");
     const navLinks = Array.from(waterNav.querySelectorAll("a"));
 
-    function moveGliderTo(el) {
-      if (!el) return;
+    // Gerçek yay (spring) fiziği ile glider durumu
+    const spring = {
+      x: 0,
+      width: 0,
+      vx: 0,
+      vw: 0,
+      targetX: 0,
+      targetWidth: 0,
+      initialized: false,
+      stiffness: 240,
+      damping: 17
+    };
+
+    function computeTarget(el) {
       const navRect = waterNav.getBoundingClientRect();
       const linkRect = el.getBoundingClientRect();
-      const x = linkRect.left - navRect.left;
-      waterGlider.style.width = `${linkRect.width}px`;
-      waterGlider.style.transform = `translateX(${x - 5}px)`;
+      return {
+        x: linkRect.left - navRect.left,
+        width: linkRect.width
+      };
+    }
+
+    function setGliderTarget(el, immediate = false) {
+      if (!el) return;
+      const t = computeTarget(el);
+      spring.targetX = t.x;
+      spring.targetWidth = t.width;
+      if (!spring.initialized || immediate) {
+        spring.x = t.x;
+        spring.width = t.width;
+        spring.vx = 0;
+        spring.vw = 0;
+        spring.initialized = true;
+      }
       waterGlider.style.opacity = "1";
     }
 
-    function spawnRipple(target, clientX, clientY) {
-      const rect = target.getBoundingClientRect();
-      const x = clientX ? clientX - rect.left : rect.width / 2;
-      const y = clientY ? clientY - rect.top : rect.height / 2;
-      const size = Math.max(rect.width, rect.height) * 0.45;
+    let lastTime = performance.now();
+    function stepSpring(now) {
+      const dt = Math.min((now - lastTime) / 1000, 0.032);
+      lastTime = now;
 
-      const ripple = document.createElement("span");
-      ripple.className = "water-ripple";
-      ripple.style.width = `${size}px`;
-      ripple.style.height = `${size}px`;
-      ripple.style.left = `${x}px`;
-      ripple.style.top = `${y}px`;
-      target.appendChild(ripple);
-      ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+      const ax = (spring.targetX - spring.x) * spring.stiffness - spring.vx * spring.damping;
+      const aw = (spring.targetWidth - spring.width) * spring.stiffness - spring.vw * spring.damping;
+      spring.vx += ax * dt;
+      spring.vw += aw * dt;
+      spring.x += spring.vx * dt;
+      spring.width += spring.vw * dt;
+
+      // Geçiş hızına göre hafif esneme (squash & stretch)
+      const stretch = Math.min(1.08, 1 + Math.abs(spring.vx) * 0.00014);
+      waterGlider.style.width = `${Math.max(24, spring.width)}px`;
+      waterGlider.style.transform = `translate3d(${spring.x}px, 0, 0) scaleX(${stretch})`;
+
+      requestAnimationFrame(stepSpring);
+    }
+    requestAnimationFrame(stepSpring);
+
+    function spawnWaterRipples(clientX, clientY, strong = false) {
+      const rect = waterNav.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      const baseSize = strong ? 34 : 24;
+
+      const r1 = document.createElement("span");
+      r1.className = "water-ripple";
+      r1.style.width = `${baseSize}px`;
+      r1.style.height = `${baseSize}px`;
+      r1.style.left = `${x}px`;
+      r1.style.top = `${y}px`;
+      waterSurface.appendChild(r1);
+      r1.addEventListener("animationend", () => r1.remove(), { once: true });
+
+      const r2 = document.createElement("span");
+      r2.className = "water-ripple ring-secondary";
+      r2.style.width = `${baseSize * 0.72}px`;
+      r2.style.height = `${baseSize * 0.72}px`;
+      r2.style.left = `${x}px`;
+      r2.style.top = `${y}px`;
+      waterSurface.appendChild(r2);
+      r2.addEventListener("animationend", () => r2.remove(), { once: true });
     }
 
-    let lastHovered = null;
-    navLinks.forEach((link) => {
-      link.addEventListener("pointerenter", (e) => {
-        moveGliderTo(link);
-        if (lastHovered !== link) {
-          spawnRipple(link, e.clientX, e.clientY);
-          lastHovered = link;
-        }
-      });
-      link.addEventListener("pointerdown", (e) => {
-        moveGliderTo(link);
-        spawnRipple(link, e.clientX, e.clientY);
-      });
+    let lastRippleTime = 0;
+    let lastLink = null;
+
+    waterNav.addEventListener("pointermove", (e) => {
+      const link = e.target.closest("a");
+      if (!link) return;
+      setGliderTarget(link);
+
+      const now = performance.now();
+      const changedLink = lastLink !== link;
+      if (changedLink || now - lastRippleTime > 130) {
+        spawnWaterRipples(e.clientX, e.clientY, changedLink);
+        lastRippleTime = now;
+        lastLink = link;
+      }
+    });
+
+    waterNav.addEventListener("pointerdown", (e) => {
+      const link = e.target.closest("a");
+      if (!link) return;
+      setGliderTarget(link);
+      // Tıklamada ekstra yay ivmesi + güçlü dalga
+      spring.vx += 180;
+      spawnWaterRipples(e.clientX, e.clientY, true);
     });
 
     waterNav.addEventListener("pointerleave", () => {
-      lastHovered = null;
+      lastLink = null;
       const active = waterNav.querySelector("a.active") || navLinks[0];
-      moveGliderTo(active);
+      setGliderTarget(active);
     });
 
     window.addEventListener("resize", () => {
       const active = waterNav.querySelector("a.active") || navLinks[0];
-      moveGliderTo(active);
+      setGliderTarget(active, true);
     });
 
     function setTheme(t) {
@@ -568,12 +650,12 @@
         if (m[k]) el.textContent = m[k];
       });
       document.getElementById("langToggle").textContent = m.toggle;
-      requestAnimationFrame(() => moveGliderTo(waterNav.querySelector("a.active") || navLinks[0]));
+      requestAnimationFrame(() => setGliderTarget(waterNav.querySelector("a.active") || navLinks[0], true));
     }
 
     setTheme(localStorage.getItem("rk_theme") || "dark");
     setLang(localStorage.getItem("rk_lang") || "tr");
-    requestAnimationFrame(() => moveGliderTo(waterNav.querySelector("a.active") || navLinks[0]));
+    requestAnimationFrame(() => setGliderTarget(waterNav.querySelector("a.active") || navLinks[0], true));
 
     document.getElementById("themeToggle").onclick = () => setTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
     document.getElementById("langToggle").onclick = () => setLang(htmlEl.getAttribute("lang") === "tr" ? "en" : "tr");
