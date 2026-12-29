@@ -17,6 +17,9 @@
       --accent-soft: rgba(56, 189, 248, 0.14);
       --gold: #f5b942;
       --shadow: 0 14px 36px rgba(2, 6, 15, 0.45);
+      --track-bg: rgba(8, 15, 30, 0.72);
+      --glider-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(14, 165, 233, 0.14));
+      --ripple-color: rgba(56, 189, 248, 0.52);
     }
 
     html[data-theme="light"] {
@@ -30,6 +33,9 @@
       --accent-soft: rgba(2, 132, 199, 0.1);
       --gold: #b45309;
       --shadow: 0 10px 28px rgba(15, 28, 51, 0.08);
+      --track-bg: rgba(226, 234, 246, 0.85);
+      --glider-bg: linear-gradient(135deg, rgba(2, 132, 199, 0.2), rgba(56, 189, 248, 0.14));
+      --ripple-color: rgba(2, 132, 199, 0.42);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -49,7 +55,7 @@
     a { color: inherit; text-decoration: none; }
 
     .container {
-      width: min(1060px, 92vw);
+      width: min(1080px, 92vw);
       margin: 0 auto;
     }
 
@@ -66,8 +72,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      min-height: 68px;
+      gap: 16px;
+      min-height: 70px;
     }
 
     .brand {
@@ -76,6 +82,7 @@
       gap: 10px;
       font-weight: 700;
       font-size: 1rem;
+      white-space: nowrap;
     }
 
     .brand-mark {
@@ -90,15 +97,85 @@
       font-weight: 800;
     }
 
-    .nav-menu {
-      display: flex;
+    /* Su zemini + kayan aktif/hover zemin + dalga halkaları */
+    .water-nav {
+      position: relative;
+      display: inline-flex;
       align-items: center;
-      gap: 22px;
-      font-size: 0.92rem;
-      color: var(--text-muted);
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--track-bg);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      isolation: isolate;
     }
 
-    .nav-menu a:hover, .nav-menu a.active { color: var(--text); font-weight: 600; }
+    .water-glider {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      height: calc(100% - 10px);
+      width: 0;
+      border-radius: 999px;
+      background: var(--glider-bg);
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      box-shadow:
+        0 0 18px color-mix(in srgb, var(--accent) 28%, transparent),
+        inset 0 0 10px rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition:
+        transform 0.36s cubic-bezier(0.22, 1.28, 0.36, 1),
+        width 0.36s cubic-bezier(0.22, 1.28, 0.36, 1),
+        opacity 0.2s ease;
+    }
+
+    .water-nav a {
+      position: relative;
+      z-index: 1;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      transition: color 0.2s ease, transform 0.18s ease;
+    }
+
+    .water-nav a:hover,
+    .water-nav a.active {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .water-nav a:active {
+      transform: scale(0.97);
+    }
+
+    .water-ripple {
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 2;
+      transform: translate(-50%, -50%) scale(0.15);
+      border: 1.5px solid var(--ripple-color);
+      background: radial-gradient(circle, var(--ripple-color) 0%, transparent 72%);
+      animation: waterRipple 0.78s cubic-bezier(0.16, 0.88, 0.32, 1) forwards;
+    }
+
+    @keyframes waterRipple {
+      0% {
+        opacity: 0.9;
+        transform: translate(-50%, -50%) scale(0.15);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(3.4);
+      }
+    }
 
     .nav-actions {
       display: flex;
@@ -283,9 +360,9 @@
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .modal-body p { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 10px; }
 
-    @media (max-width: 860px) {
+    @media (max-width: 920px) {
       .hero { grid-template-columns: 1fr; }
-      .nav-menu { display: none; }
+      .water-nav { display: none; }
       .menu-toggle { display: inline-grid; }
     }
   </style>
@@ -297,22 +374,26 @@
         <span class="brand-mark">RK</span>
         <span>Rıdvan KENGER</span>
       </a>
-      <nav class="nav-menu" aria-label="Primary">
-        <a href="index.html" class="active" data-i18n="nav_home">Ben Kimim</a>
-        <a href="egitim-kariyer.html" data-i18n="nav_career">Eğitim &amp; Kariyer</a>
-        <a href="calismalar.html" data-i18n="nav_work">Çalışmalarım</a>
+
+      <nav class="water-nav" id="waterNav" aria-label="Primary">
+        <span class="water-glider" id="waterGlider" aria-hidden="true"></span>
+        <a href="index.html" class="active" data-i18n="nav_home">Ben Kimim?</a>
+        <a href="egitim-kariyer.html" data-i18n="nav_career">Kariyer Hayatım</a>
+        <a href="calismalar.html" data-i18n="nav_work">Ürünlerim</a>
         <a href="iletisim.html" data-i18n="nav_contact">İletişim</a>
       </nav>
+
       <div class="nav-actions">
         <button class="lang-pill" id="langToggle" type="button">EN</button>
         <button class="theme-circle" id="themeToggle" type="button" aria-label="Toggle theme">☀️</button>
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="mobileDrawer">☰</button>
       </div>
     </div>
+
     <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile" hidden>
-      <a href="index.html" data-i18n="nav_home">Ben Kimim</a>
-      <a href="egitim-kariyer.html" data-i18n="nav_career">Eğitim &amp; Kariyer</a>
-      <a href="calismalar.html" data-i18n="nav_work">Çalışmalarım</a>
+      <a href="index.html" data-i18n="nav_home">Ben Kimim?</a>
+      <a href="egitim-kariyer.html" data-i18n="nav_career">Kariyer Hayatım</a>
+      <a href="calismalar.html" data-i18n="nav_work">Ürünlerim</a>
       <a href="iletisim.html" data-i18n="nav_contact">İletişim</a>
     </nav>
   </header>
@@ -320,15 +401,15 @@
   <main>
     <section class="container hero">
       <div>
-        <div class="eyebrow" data-i18n="eyebrow">Dijital Profil • Otomasyon • Bağımsız Oyunlar</div>
+        <div class="eyebrow" data-i18n="eyebrow">Dijital Profil • Otomasyon • Bağımsız Ürünler</div>
         <h1 data-i18n="hero_title">Beni klasik bir CV yerine üretim ve deneyimlerimden tanıyın.</h1>
         <p class="hero-sub" data-i18n="hero_sub">
-          10 yılı aşkın telekomünikasyon, BT sistem destek, yazılım test ve operasyonel süreç yönetimi tecrübemi MBA altyapısıyla birleştiriyorum. Kurumsal otomasyonların yanında bağımsız web ve mobil oyunlar geliştiriyorum.
+          10 yılı aşkın telekomünikasyon, BT sistem destek, yazılım test ve operasyonel süreç yönetimi tecrübemi MBA altyapısıyla birleştiriyorum. Kurumsal otomasyonların yanında bağımsız web ve mobil ürünler geliştiriyorum.
         </p>
         <div class="hero-actions">
-          <a href="egitim-kariyer.html" class="btn btn-primary" data-i18n="cta_career">Eğitim &amp; Kariyer</a>
-          <a href="calismalar.html" class="btn" data-i18n="cta_work">Çalışmalarım</a>
-          <a href="iletisim.html" class="btn" data-i18n="cta_contact">İletişim Kanalları</a>
+          <a href="egitim-kariyer.html" class="btn btn-primary" data-i18n="cta_career">Kariyer Hayatım</a>
+          <a href="calismalar.html" class="btn" data-i18n="cta_work">Ürünlerim</a>
+          <a href="iletisim.html" class="btn" data-i18n="cta_contact">İletişim</a>
         </div>
       </div>
 
@@ -345,13 +426,13 @@
 
     <section class="container grid-3">
       <article class="card">
-        <h3 data-i18n="c1_t">Eğitim &amp; Kariyer</h3>
-        <p data-i18n="c1_d">Uygulama operasyonları, sistem uzmanlığı, yazılım test geçmişi ve akademik yolculuğum.</p>
+        <h3 data-i18n="c1_t">Kariyer Hayatım</h3>
+        <p data-i18n="c1_d">Uygulama operasyonları, sistem uzmanlığı, yazılım test geçmişi ve eğitim yolculuğum.</p>
         <a href="egitim-kariyer.html" class="card-link" data-i18n="open_tab">Sekmeye Git →</a>
       </article>
       <article class="card">
-        <h3 data-i18n="c2_t">Çalışmalarım</h3>
-        <p data-i18n="c2_d">Yörünge Kilidi oyun prototipi ve RPA, log analitiği ile otomasyon yaklaşımım.</p>
+        <h3 data-i18n="c2_t">Ürünlerim</h3>
+        <p data-i18n="c2_d">Yörünge Kilidi oyun prototipi ve RPA, log analitiği ile otomasyon çalışmalarım.</p>
         <a href="calismalar.html" class="card-link" data-i18n="open_tab">Sekmeye Git →</a>
       </article>
       <article class="card">
@@ -386,48 +467,125 @@
   <script>
     const dict = {
       tr: {
-        nav_home: "Ben Kimim", nav_career: "Eğitim & Kariyer", nav_work: "Çalışmalarım", nav_contact: "İletişim",
-        eyebrow: "Dijital Profil • Otomasyon • Bağımsız Oyunlar",
+        nav_home: "Ben Kimim?", nav_career: "Kariyer Hayatım", nav_work: "Ürünlerim", nav_contact: "İletişim",
+        eyebrow: "Dijital Profil • Otomasyon • Bağımsız Ürünler",
         hero_title: "Beni klasik bir CV yerine üretim ve deneyimlerimden tanıyın.",
-        hero_sub: "10 yılı aşkın telekomünikasyon, BT sistem destek, yazılım test ve operasyonel süreç yönetimi tecrübemi MBA altyapısıyla birleştiriyorum. Kurumsal otomasyonların yanında bağımsız web ve mobil oyunlar geliştiriyorum.",
-        cta_career: "Eğitim & Kariyer", cta_work: "Çalışmalarım", cta_contact: "İletişim Kanalları",
+        hero_sub: "10 yılı aşkın telekomünikasyon, BT sistem destek, yazılım test ve operasyonel süreç yönetimi tecrübemi MBA altyapısıyla birleştiriyorum. Kurumsal otomasyonların yanında bağımsız web ve mobil ürünler geliştiriyorum.",
+        cta_career: "Kariyer Hayatım", cta_work: "Ürünlerim", cta_contact: "İletişim",
         summary_title: "Özet", s_exp: "BT & Operasyon", s_users: "Kullanıcı Ağı", s_edu: "İstanbul Üniv.", s_lang: "İki Dilli Profil",
-        c1_t: "Eğitim & Kariyer", c1_d: "Uygulama operasyonları, sistem uzmanlığı, yazılım test geçmişi ve akademik yolculuğum.",
-        c2_t: "Çalışmalarım", c2_d: "Yörünge Kilidi oyun prototipi ve RPA, log analitiği ile otomasyon yaklaşımım.",
+        c1_t: "Kariyer Hayatım", c1_d: "Uygulama operasyonları, sistem uzmanlığı, yazılım test geçmişi ve eğitim yolculuğum.",
+        c2_t: "Ürünlerim", c2_d: "Yörünge Kilidi oyun prototipi ve RPA, log analitiği ile otomasyon çalışmalarım.",
         c3_t: "İletişim", c3_d: "E-posta, LinkedIn, X ve Instagram üzerinden doğrudan bağlantı noktaları.",
         open_tab: "Sekmeye Git →", privacy_link: "Gizlilik Politikası", privacy_title: "Gizlilik Politikası",
         privacy_p1: "Bu sitede açık telefon, adres veya referans iletişim bilgisi yayınlanmaz. Tema ve dil tercihleri yalnızca tarayıcınızdaki localStorage alanında saklanır.",
         privacy_p2: "İletişim: rdvankenger@gmail.com", toggle: "EN"
       },
       en: {
-        nav_home: "About Me", nav_career: "Education & Career", nav_work: "My Work", nav_contact: "Contact",
-        eyebrow: "Digital Profile • Automation • Indie Games",
+        nav_home: "Who Am I?", nav_career: "Career Path", nav_work: "My Products", nav_contact: "Contact",
+        eyebrow: "Digital Profile • Automation • Indie Products",
         hero_title: "Get to know me through my work instead of a static CV.",
-        hero_sub: "Combining 10+ years of telecom, IT support, QA testing, and operations management with an MBA background, alongside independent web and mobile games.",
-        cta_career: "Education & Career", cta_work: "My Work", cta_contact: "Contact Channels",
+        hero_sub: "Combining 10+ years of telecom, IT support, QA testing, and operations management with an MBA background, alongside independent web and mobile products.",
+        cta_career: "Career Path", cta_work: "My Products", cta_contact: "Contact",
         summary_title: "Overview", s_exp: "IT & Operations", s_users: "User Scale", s_edu: "Istanbul Univ.", s_lang: "Bilingual Profile",
-        c1_t: "Education & Career", c1_d: "Application operations, systems engineering, QA testing history, and academic background.",
-        c2_t: "My Work", c2_d: "Orbital Lock prototype plus RPA, log analytics, and automation focus.",
+        c1_t: "Career Path", c1_d: "Application operations, systems engineering, QA testing history, and education.",
+        c2_t: "My Products", c2_d: "Orbital Lock prototype plus RPA, log analytics, and automation work.",
         c3_t: "Contact", c3_d: "Direct links for Email, LinkedIn, X, and Instagram.",
         open_tab: "Open Tab →", privacy_link: "Privacy Policy", privacy_title: "Privacy Policy",
         privacy_p1: "No public phone number, street address, or reference contact details are published here. Theme and language choices stay in localStorage.",
         privacy_p2: "Contact: rdvankenger@gmail.com", toggle: "TR"
       }
     };
+
     const htmlEl = document.documentElement;
-    function setTheme(t) { htmlEl.setAttribute("data-theme", t); localStorage.setItem("rk_theme", t); document.getElementById("themeToggle").textContent = t === "dark" ? "☀️" : "🌙"; }
+    const waterNav = document.getElementById("waterNav");
+    const waterGlider = document.getElementById("waterGlider");
+    const navLinks = Array.from(waterNav.querySelectorAll("a"));
+
+    function moveGliderTo(el) {
+      if (!el) return;
+      const navRect = waterNav.getBoundingClientRect();
+      const linkRect = el.getBoundingClientRect();
+      const x = linkRect.left - navRect.left;
+      waterGlider.style.width = `${linkRect.width}px`;
+      waterGlider.style.transform = `translateX(${x - 5}px)`;
+      waterGlider.style.opacity = "1";
+    }
+
+    function spawnRipple(target, clientX, clientY) {
+      const rect = target.getBoundingClientRect();
+      const x = clientX ? clientX - rect.left : rect.width / 2;
+      const y = clientY ? clientY - rect.top : rect.height / 2;
+      const size = Math.max(rect.width, rect.height) * 0.45;
+
+      const ripple = document.createElement("span");
+      ripple.className = "water-ripple";
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${x}px`;
+      ripple.style.top = `${y}px`;
+      target.appendChild(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+    }
+
+    let lastHovered = null;
+    navLinks.forEach((link) => {
+      link.addEventListener("pointerenter", (e) => {
+        moveGliderTo(link);
+        if (lastHovered !== link) {
+          spawnRipple(link, e.clientX, e.clientY);
+          lastHovered = link;
+        }
+      });
+      link.addEventListener("pointerdown", (e) => {
+        moveGliderTo(link);
+        spawnRipple(link, e.clientX, e.clientY);
+      });
+    });
+
+    waterNav.addEventListener("pointerleave", () => {
+      lastHovered = null;
+      const active = waterNav.querySelector("a.active") || navLinks[0];
+      moveGliderTo(active);
+    });
+
+    window.addEventListener("resize", () => {
+      const active = waterNav.querySelector("a.active") || navLinks[0];
+      moveGliderTo(active);
+    });
+
+    function setTheme(t) {
+      htmlEl.setAttribute("data-theme", t);
+      localStorage.setItem("rk_theme", t);
+      document.getElementById("themeToggle").textContent = t === "dark" ? "☀️" : "🌙";
+    }
+
     function setLang(l) {
       const m = dict[l] || dict.tr;
-      htmlEl.setAttribute("lang", l); localStorage.setItem("rk_lang", l);
-      document.querySelectorAll("[data-i18n]").forEach((el) => { const k = el.getAttribute("data-i18n"); if (m[k]) el.textContent = m[k]; });
+      htmlEl.setAttribute("lang", l);
+      localStorage.setItem("rk_lang", l);
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (m[k]) el.textContent = m[k];
+      });
       document.getElementById("langToggle").textContent = m.toggle;
+      requestAnimationFrame(() => moveGliderTo(waterNav.querySelector("a.active") || navLinks[0]));
     }
+
     setTheme(localStorage.getItem("rk_theme") || "dark");
     setLang(localStorage.getItem("rk_lang") || "tr");
+    requestAnimationFrame(() => moveGliderTo(waterNav.querySelector("a.active") || navLinks[0]));
+
     document.getElementById("themeToggle").onclick = () => setTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
     document.getElementById("langToggle").onclick = () => setLang(htmlEl.getAttribute("lang") === "tr" ? "en" : "tr");
+
     const drawer = document.getElementById("mobileDrawer"), toggle = document.getElementById("menuToggle");
-    toggle.onclick = () => { const open = !drawer.hasAttribute("hidden"); drawer.toggleAttribute("hidden", open); toggle.setAttribute("aria-expanded", String(!open)); toggle.textContent = open ? "☰" : "✕"; };
+    toggle.onclick = () => {
+      const open = !drawer.hasAttribute("hidden");
+      drawer.toggleAttribute("hidden", open);
+      toggle.setAttribute("aria-expanded", String(!open));
+      toggle.textContent = open ? "☰" : "✕";
+    };
+
     const modal = document.getElementById("privacyModal");
     document.getElementById("openPrivacy").onclick = () => modal.showModal();
     document.getElementById("closePrivacy").onclick = () => modal.close();
