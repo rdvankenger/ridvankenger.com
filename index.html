@@ -14,9 +14,8 @@
       --band-edu: #eefaf2;
       --band-contact: #16181d;
       --accent: #1d4ed8;
-      --accent-warm: #d97706;
       --card: #ffffff;
-      --line: rgba(22, 24, 29, 0.12);
+      --line: rgba(22, 24, 29, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,13 +34,13 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(251, 250, 246, 0.94);
+      background: rgba(251, 250, 246, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 2px solid var(--ink);
     }
 
     .topbar-inner {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 12px 22px;
       display: flex;
@@ -55,8 +54,7 @@
       align-items: center;
       gap: 10px;
       font-weight: 900;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
+      font-size: 1.12rem;
     }
 
     .brand img {
@@ -71,7 +69,7 @@
       display: flex;
       align-items: center;
       gap: 20px;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.95rem;
     }
 
@@ -97,10 +95,10 @@
     }
 
     .drawer.open { display: flex; }
-    .drawer a { padding: 10px 0; font-weight: 700; border-bottom: 1px solid var(--line); }
+    .drawer a { padding: 10px 0; font-weight: 800; border-bottom: 1px solid var(--line); }
 
     .band { padding: 68px 22px; border-bottom: 2px solid var(--ink); }
-    .band-inner { max-width: 1040px; margin: 0 auto; }
+    .band-inner { max-width: 1060px; margin: 0 auto; }
 
     .band-hero { background: var(--band-hero); }
     .band-work { background: var(--band-work); }
@@ -115,45 +113,66 @@
     }
 
     .say-hi {
-      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-size: clamp(2.3rem, 4.8vw, 3.6rem);
       font-weight: 900;
       letter-spacing: -0.03em;
-      line-height: 1.05;
-      margin-bottom: 18px;
+      line-height: 1.06;
+      margin-bottom: 16px;
     }
 
-    .lead {
-      font-size: 1.22rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
+    .lead { font-size: 1.18rem; font-weight: 700; margin-bottom: 12px; }
+    .story { font-size: 1.03rem; color: var(--muted); margin-bottom: 14px; }
 
-    .story {
-      font-size: 1.05rem;
-      color: var(--muted);
-      margin-bottom: 22px;
-    }
+    .hero-photo-stack { display: flex; flex-direction: column; gap: 14px; }
 
     .hero-portrait {
       background: var(--card);
       border: 3px solid var(--ink);
       border-radius: 24px;
-      padding: 28px;
-      text-align: center;
+      padding: 16px;
       box-shadow: 8px 8px 0 var(--ink);
     }
 
     .hero-portrait img {
-      width: 168px;
-      height: 168px;
-      border-radius: 999px;
+      width: 100%;
+      aspect-ratio: 4 / 5;
       object-fit: cover;
-      border: 3px solid var(--ink);
-      margin-bottom: 14px;
+      object-position: 50% 18%;
+      border-radius: 16px;
+      border: 2px solid var(--ink);
+      display: block;
     }
 
-    .hero-portrait strong { display: block; font-size: 1.25rem; font-weight: 900; }
-    .hero-portrait span { color: var(--muted); font-size: 0.95rem; font-weight: 700; }
+    .hero-caption {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+
+    .hero-secondary {
+      display: grid;
+      grid-template-columns: 86px 1fr;
+      gap: 12px;
+      align-items: center;
+      background: var(--card);
+      border: 2.5px solid var(--ink);
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .hero-secondary img {
+      width: 86px;
+      height: 64px;
+      object-fit: cover;
+      object-position: 50% 35%;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+    }
 
     .section-kicker {
       display: inline-block;
@@ -168,18 +187,13 @@
     }
 
     h2 {
-      font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+      font-size: clamp(1.8rem, 3.4vw, 2.45rem);
       font-weight: 900;
       letter-spacing: -0.02em;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .sub {
-      font-size: 1.06rem;
-      color: var(--muted);
-      max-width: 66ch;
-      margin-bottom: 28px;
-    }
+    .sub { font-size: 1.05rem; color: var(--muted); max-width: 66ch; margin-bottom: 26px; }
 
     .cards {
       display: grid;
@@ -198,32 +212,63 @@
       gap: 10px;
     }
 
-    .card h3 { font-size: 1.22rem; font-weight: 900; }
-    .card .meta { font-size: 0.88rem; font-weight: 800; color: var(--accent); }
-    .card p { color: var(--muted); font-size: 0.98rem; flex: 1; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .card h3 { font-size: 1.2rem; font-weight: 900; }
+    .card .meta { font-size: 0.88rem; font-weight: 900; color: var(--accent); }
+    .card p { color: var(--muted); font-size: 0.97rem; flex: 1; }
 
-    .cta-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 900;
-      color: var(--ink);
+    .cap-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
       background: var(--band-hero);
       border: 2px solid var(--ink);
-      border-radius: 10px;
-      padding: 9px 14px;
-      align-self: flex-start;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
     }
 
-    .cta-link:hover { background: #fde68a; }
-
-    .pill-wrap {
-      display: flex;
-      flex-wrap: wrap;
+    .store-slots {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 18px;
     }
 
+    .store-slot {
+      border: 2px dashed var(--ink);
+      border-radius: 12px;
+      padding: 10px;
+      background: var(--paper);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .store-slot span { display: block; color: var(--muted); font-size: 0.76rem; margin-top: 2px; }
+
+    .qr-slot {
+      margin-top: 8px;
+      border: 2px dashed var(--ink);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--band-hero);
+      font-size: 0.84rem;
+      font-weight: 900;
+    }
+
+    .qr-box {
+      width: 44px;
+      height: 44px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: repeating-conic-gradient(var(--ink) 0% 25%, #fff 0% 50%) 0 0 / 10px 10px;
+    }
+
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
     .pill {
       background: #fff;
       color: var(--ink);
@@ -234,26 +279,30 @@
       font-weight: 800;
     }
 
-    .contact-grid {
+    .icon-grid {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
       margin-top: 22px;
     }
 
-    .contact-btn {
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       background: #fff;
       color: var(--ink);
       border: 2px solid #fff;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 12px 18px;
       font-weight: 900;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
     }
 
-    .contact-btn:hover { background: var(--band-hero); }
+    .icon-btn:hover { background: var(--band-hero); }
+    .icon-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
 
-    @media (max-width: 820px) {
+    @media (max-width: 840px) {
       .hero-grid { grid-template-columns: 1fr; }
       .top-links { display: none; }
       .menu-btn { display: inline-block; }
@@ -263,7 +312,7 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="#top" class="brand">
+      <a href="#who" class="brand">
         <img src="assets/rk-logo.png" alt="RK" onerror="this.style.display='none'" />
         <span>Rıdvan KENGER</span>
       </a>
@@ -285,29 +334,40 @@
     </nav>
   </header>
 
-  <main id="top">
+  <main>
     <section id="who" class="band band-hero">
       <div class="band-inner hero-grid">
         <div>
           <h1 class="say-hi">Selam! 👋 Rıdvan ben.</h1>
-          <p class="lead">Uygulama operasyonları, RPA otomasyonu ve bağımsız oyun prototipleriyle uğraşıyorum.</p>
+          <p class="lead">Erzurum'da doğdum, Tavşanlı'da büyüdüm; şimdi İstanbul'da canlı sistemleri ayakta tutuyorum.</p>
           <p class="story">
-            10 yılı aşkın süredir telekomünikasyon, BT sistem destek, yazılım test ve kurumsal uygulama operasyonlarında çalışıyorum. Şu an Turkcell Global Bilgi'de uygulama operasyonları tarafındayım; öncesinde 5.000+ bayi ve kurumsal kullanıcıya SLA odaklı destek verdim.
+            1990 yılında Erzurum'da doğdum; 1995'te Kütahya'nın Tavşanlı ilçesine taşındık ve 17 yıl boyunca eğitim-öğretim hayatımın temelini orada attım (evet, "kapanış gecesi" stresine Tavşanlı'da alışmadım ama sabrı oradan öğrendim).
           </p>
           <p class="story">
-            Bilgisayar Programcılığı altyapısını İşletme Lisansı ve MBA ile birleştiriyorum: sahadaki tekrarlı işleri robotlara ve veri kontrollerine devretmeyi, boş zamanlarımda da tek dokunuşluk oyunlar kurmayı seviyorum.
+            2012'de Dumlupınar Üniversitesi Bilgisayar Teknolojileri ve Programlama, 2020'de Anadolu Üniversitesi İşletme ve 2024'te İstanbul Üniversitesi MBA ile yüksek lisansımı tamamladım. Kariyerime İstanbul'da Erlab Software'de Yazılım Test Elemanı olarak başladım; şu an Turkcell Global Bilgi'de Uygulama Operasyonları Uzmanı olarak devam ediyorum.
           </p>
           <div class="pill-wrap">
+            <span class="pill">RPA &amp; Otomasyon</span>
             <span class="pill">Splunk &amp; SolarWinds</span>
-            <span class="pill">RPA &amp; Python</span>
             <span class="pill">PostgreSQL &amp; SQL Server</span>
-            <span class="pill">İstanbul Üniv. MBA</span>
           </div>
         </div>
-        <aside class="hero-portrait">
-          <img src="assets/rk-logo.png" alt="Rıdvan KENGER" onerror="this.style.display='none'" />
-          <strong>Rıdvan KENGER</strong>
-          <span>Uygulama Operasyonları &amp; Otomasyon</span>
+
+        <aside class="hero-photo-stack">
+          <div class="hero-portrait">
+            <img src="assets/hero-boğaz.jpeg" alt="Rıdvan KENGER" onerror="this.src='assets/rk-logo.png'" />
+            <div class="hero-caption">
+              <span>Rıdvan KENGER</span>
+              <span>İstanbul</span>
+            </div>
+          </div>
+          <div class="hero-secondary">
+            <img src="assets/gece-kopru.jpeg" alt="İstanbul Boğazı" onerror="this.src='assets/rk-logo.png'" />
+            <div>
+              <strong style="display:block;font-size:0.95rem;">Gece Vardiyası &amp; Sistemler</strong>
+              <span style="font-size:0.84rem;color:var(--muted);">Uygulama Operasyonları</span>
+            </div>
+          </div>
         </aside>
       </div>
     </section>
@@ -315,23 +375,23 @@
     <section id="career" class="band band-work">
       <div class="band-inner">
         <span class="section-kicker">Kariyer Hayatım</span>
-        <h2>Canlı sistemlerde ne çözdüm?</h2>
-        <p class="sub">Kapanış gecelerinden perakende ağlarına kadar üretimde kalan rollerim.</p>
+        <h2>Canlı sistemlerde neler yaptım?</h2>
+        <p class="sub">Test odasından kapanış gecelerine uzanan rollerim.</p>
         <div class="cards">
           <article class="card">
             <span class="meta">2024 – • Turkcell Global Bilgi</span>
             <h3>Uygulama Operasyonları Uzmanı</h3>
-            <p>Kurumsal uygulamalara L1.5 destek, finans ekipleriyle cut-off dönemlerinde hızlı çözüm, uçtan uca problem takibi, SAP ekran desteği ve RPA dokümantasyonu.</p>
+            <p>Kurumsal uygulamalarda L1.5 destek, finans ekipleriyle cut-off dönemlerinde hızlı çözüm, RPA dokümantasyonu ve SAP ekran desteği.</p>
           </article>
           <article class="card">
             <span class="meta">2015 – 2024 • Turkcell Global Bilgi</span>
             <h3>Sistem Uzmanı</h3>
-            <p>5.000+ bayi ve kurumsal kullanıcıya PRUVA/EPOS desteği; APN/erişim için RPA, Splunk &amp; SolarWinds log analizi, Fortinet/Cisco VPN ve Active Directory yönetimi.</p>
+            <p>5.000+ bayi ve kurumsal kullanıcıya SLA odaklı destek; APN/erişim için RPA, log analitiği ve ağ/VPN yönetimi.</p>
           </article>
           <article class="card">
-            <span class="meta">2012 – 2014 • Erlab Tech Software</span>
-            <h3>Yazılım Test Uzmanı</h3>
-            <p>Canlı öncesi test senaryoları, hata raporlama, müşteri eğitimleri ve teslim sonrası teknik destek.</p>
+            <span class="meta">2012 – 2014 • Erlab Software</span>
+            <h3>Yazılım Test Elemanı</h3>
+            <p>Canlı öncesi test senaryoları, hata raporlama, kullanıcı eğitimleri ve teslim sonrası teknik destek.</p>
           </article>
         </div>
       </div>
@@ -340,24 +400,31 @@
     <section id="products" class="band">
       <div class="band-inner">
         <span class="section-kicker">Ürünlerim</span>
-        <h2>Oyunlar ve otomasyon vitrini</h2>
-        <p class="sub">Kurumsal gizlilik sınırlarını koruyarak paylaştığım bağımsız üretimler ve çalışma alanları.</p>
+        <h2>Oyunlar ve mağaza vitrini</h2>
+        <p class="sub">Mağaza bağlantıları yayınlandığında aşağıdaki alanlara doğrudan eklenecek.</p>
         <div class="cards">
           <article class="card">
             <span class="meta">Oyun Prototipi</span>
             <h3>Yörünge Kilidi</h3>
-            <p>Merkezdeki halkanın etrafında dönen küreyi hedef yay içinde yakalamaya dayalı tek dokunuşluk refleks ve zamanlama oyunu.</p>
-            <a href="games/yorunge-kilidi.html" class="cta-link">Tarayıcıda Aç →</a>
+            <p>Tek dokunuşluk zamanlama ve refleks oyunu. Mobil mağaza yayınları hazırlandıkça bağlantılar buraya gelecek.</p>
+            <div class="store-slots">
+              <div class="store-slot">Google Play<span>Yakında gelecek</span></div>
+              <div class="store-slot">App Store<span>Yakında gelecek</span></div>
+            </div>
+            <div class="qr-slot">
+              <div>QR Kod Alanı<br><span style="color:var(--muted);font-weight:700;font-size:0.78rem;">Yakında gelecek</span></div>
+              <div class="qr-box" aria-hidden="true"></div>
+            </div>
           </article>
           <article class="card">
             <span class="meta">Otomasyon</span>
-            <h3>RPA &amp; Rutin Süreç Otomasyonu</h3>
-            <p>Tekrarlayan operasyon adımlarını azaltan robotik akışlar, veri kontrol scriptleri ve iş birimleri için SOP rehberleri.</p>
+            <h3>RPA &amp; Rutin Süreçler</h3>
+            <p>Tekrarlayan operasyon adımlarını azaltan robotik akışlar ve iş birimleri için SOP rehberleri.</p>
           </article>
           <article class="card">
             <span class="meta">Veri &amp; İzleme</span>
-            <h3>Log Analitiği &amp; Raporlama</h3>
-            <p>PostgreSQL, SQL Server, Splunk ve SolarWinds odaklı alarm takibi, SLA uyumlu problem analizi ve entegrasyon desteği.</p>
+            <h3>Log &amp; Raporlama</h3>
+            <p>Veri tabanı kontrolleri, alarm takibi ve problem yönetimi odaklı çalışma alanları.</p>
           </article>
         </div>
       </div>
@@ -365,33 +432,57 @@
 
     <section id="education" class="band band-edu">
       <div class="band-inner">
-        <span class="section-kicker">Eğitim &amp; Yetkinlikler</span>
-        <h2>Akademik temel ve kurslar</h2>
-        <p class="sub">Teknik üretimle işletme perspektifini birleştiren eğitim geçmişim.</p>
+        <span class="section-kicker">Eğitim</span>
+        <h2>Üniversite yolculuğum</h2>
+        <p class="sub">Teknoloji temelinden işletme ve MBA'e uzanan üç durak.</p>
         <div class="cards">
           <article class="card">
-            <span class="meta">2022 – 2024 • Yüksek Lisans (MBA)</span>
-            <h3>İstanbul Üniversitesi</h3>
-            <p>İşletme Yöneticiliği</p>
-          </article>
-          <article class="card">
-            <span class="meta">2016 – 2019 • Lisans</span>
-            <h3>Anadolu Üniversitesi</h3>
-            <p>İşletme</p>
-          </article>
-          <article class="card">
-            <span class="meta">2008 – 2011 • Ön Lisans</span>
-            <h3>Dumlupınar Üniversitesi</h3>
+            <div class="card-top">
+              <div>
+                <span class="meta">2012 • Ön Lisans</span>
+                <h3>Dumlupınar Üniversitesi</h3>
+              </div>
+              <div class="cap-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M2 9l10-5 10 5-10 5-10-5z"/>
+                  <path d="M6 11.5V16c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-4.5"/>
+                </svg>
+              </div>
+            </div>
             <p>Bilgisayar Teknolojileri ve Programlama</p>
           </article>
-        </div>
-        <div class="pill-wrap">
-          <span class="pill">İngilizce (Okuma/Yazma İyi)</span>
-          <span class="pill">Linux A-Z</span>
-          <span class="pill">Data Science &amp; AI</span>
-          <span class="pill">Python</span>
-          <span class="pill">SQL Server</span>
-          <span class="pill">PostgreSQL</span>
+
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <span class="meta">2020 • Lisans</span>
+                <h3>Anadolu Üniversitesi</h3>
+              </div>
+              <div class="cap-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M2 9l10-5 10 5-10 5-10-5z"/>
+                  <path d="M6 11.5V16c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-4.5"/>
+                </svg>
+              </div>
+            </div>
+            <p>İşletme</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <span class="meta">2024 • Yüksek Lisans (MBA)</span>
+                <h3>İstanbul Üniversitesi</h3>
+              </div>
+              <div class="cap-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M2 9l10-5 10 5-10 5-10-5z"/>
+                  <path d="M6 11.5V16c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-4.5"/>
+                </svg>
+              </div>
+            </div>
+            <p>İşletme Yöneticiliği</p>
+          </article>
         </div>
       </div>
     </section>
@@ -399,13 +490,32 @@
     <footer id="contact" class="band band-contact">
       <div class="band-inner">
         <span class="section-kicker">İletişim</span>
-        <h2>Bana buradan ulaşabilirsin</h2>
-        <p class="sub" style="color:#cbd5e1;">Açık telefon, adres veya referans iletişim bilgisi yayınlanmıyor.</p>
-        <div class="contact-grid">
-          <a class="contact-btn" href="mailto:rdvankenger@gmail.com">E-posta</a>
-          <a class="contact-btn" href="https://linkedin.com/in/ridvankenger" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a class="contact-btn" href="https://x.com" target="_blank" rel="noopener noreferrer">X</a>
-          <a class="contact-btn" href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <h2>Doğrudan bağlantılar</h2>
+        <div class="icon-grid">
+          <a class="icon-btn" href="mailto:rdvankenger@gmail.com" aria-label="E-posta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>
+            </svg>
+            <span>Mail</span>
+          </a>
+          <a class="icon-btn" href="https://linkedin.com/in/ridvankenger" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6.94 8.5H3.56V19.5h3.38V8.5zM5.25 3.5a1.97 1.97 0 100 3.94 1.97 1.97 0 000-3.94zM20.44 13.02c0-2.86-1.53-4.19-3.57-4.19-1.64 0-2.38.9-2.79 1.54V8.5h-3.38c.04.95 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.27-.66.87-1.35 1.89-1.35 1.33 0 1.86 1.01 1.86 2.5v5.88h3.38v-6.86z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+          <a class="icon-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.11l11.97 15.64z"/>
+            </svg>
+            <span>X</span>
+          </a>
+          <a class="icon-btn" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>Instagram</span>
+          </a>
         </div>
       </div>
     </footer>
