@@ -59,7 +59,7 @@
       margin: 0 auto;
     }
 
-    /* Üst bar: Logo sol üstte, menü ve aksiyonlar hizalı */
+    /* İnce yapışkan menü barı */
     .site-header {
       position: sticky;
       top: 0;
@@ -73,23 +73,28 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
-      min-height: 102px;
-      padding: 8px 0;
+      gap: 16px;
+      min-height: 52px;
+      padding: 4px 0;
     }
 
+    /* Sol üstte 3D bozuk para çerçeveli oval kabartma logo */
     .brand {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: flex-start;
       perspective: 900px;
       flex-shrink: 0;
+      margin-bottom: -30px;
+      z-index: 35;
     }
 
     .coin-stage {
       position: relative;
-      width: 92px;
-      height: 92px;
+      width: 116px;
+      height: 84px;
+      border-radius: 999px;
       transform-style: preserve-3d;
       display: grid;
       place-items: center;
@@ -103,8 +108,8 @@
       transform-style: preserve-3d;
       animation: coinSpin 7.5s linear infinite;
       box-shadow:
-        0 0 24px rgba(56, 189, 248, 0.26),
-        0 10px 24px rgba(0, 0, 0, 0.45);
+        0 0 24px rgba(56, 189, 248, 0.28),
+        0 10px 24px rgba(0, 0, 0, 0.48);
     }
 
     .coin-rim::before {
@@ -112,7 +117,7 @@
       position: absolute;
       inset: 0;
       border-radius: 999px;
-      padding: 4.5px;
+      padding: 4px;
       background: conic-gradient(
         from 0deg,
         var(--gold) 0deg 65deg,
@@ -140,8 +145,8 @@
     .brand-logo-wrap {
       position: relative;
       z-index: 2;
-      width: 78px;
-      height: 78px;
+      width: 102px;
+      height: 70px;
       border-radius: 999px;
       overflow: hidden;
       background: radial-gradient(circle at 30% 25%, #1c3156 0%, #081120 78%);
@@ -194,7 +199,7 @@
       position: relative;
       display: inline-flex;
       align-items: center;
-      padding: 5px;
+      padding: 3px;
       border-radius: 999px;
       background: var(--track-bg);
       border: 1px solid var(--border);
@@ -213,9 +218,9 @@
 
     .water-glider {
       position: absolute;
-      top: 5px;
+      top: 3px;
       left: 0;
-      height: calc(100% - 10px);
+      height: calc(100% - 6px);
       width: 0;
       border-radius: 999px;
       background: var(--glider-bg);
@@ -232,9 +237,9 @@
     .water-nav a {
       position: relative;
       z-index: 2;
-      padding: 8px 16px;
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
       color: var(--text-muted);
       white-space: nowrap;
@@ -275,7 +280,7 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
@@ -288,20 +293,20 @@
 
     .lang-pill {
       border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 0.82rem;
+      padding: 6px 10px;
+      font-size: 0.8rem;
       font-weight: 600;
     }
 
     .theme-circle, .menu-toggle {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 999px;
       display: inline-grid;
       place-items: center;
     }
 
-    .menu-toggle { display: none; font-size: 1.05rem; }
+    .menu-toggle { display: none; font-size: 1rem; }
 
     .mobile-drawer {
       display: flex;
@@ -324,7 +329,7 @@
     .mobile-drawer a:hover { background: var(--accent-soft); color: var(--text); }
 
     .hero {
-      padding: 64px 0 44px;
+      padding: 78px 0 44px;
       display: grid;
       grid-template-columns: 1.38fr 0.92fr;
       gap: 28px;
@@ -416,347 +421,4 @@
     }
 
     .stat strong { display: block; font-size: 1.25rem; color: var(--accent); }
-    .stat span { font-size: 0.82rem; color: var(--text-muted); }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 18px;
-      padding-bottom: 56px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .card h3 { font-size: 1.12rem; }
-    .card p { color: var(--text-muted); font-size: 0.93rem; flex: 1; }
-    .card-link { color: var(--accent); font-weight: 600; font-size: 0.9rem; }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0 42px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    .footer-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 18px;
-    }
-
-    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    .link-btn { background: none; border: none; color: inherit; font: inherit; cursor: pointer; padding: 0; }
-
-    dialog {
-      margin: auto;
-      width: min(620px, 92vw);
-      background: var(--bg-card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-    }
-
-    dialog::backdrop { background: rgba(3, 7, 18, 0.72); backdrop-filter: blur(4px); }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .modal-body p { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 10px; }
-
-    @media (max-width: 920px) {
-      .hero { grid-template-columns: 1fr; }
-      .water-nav { display: none; }
-      .menu-toggle { display: inline-grid; }
-      .coin-stage { width: 74px; height: 74px; }
-      .brand-logo-wrap { width: 62px; height: 62px; }
-      .nav-bar { min-height: 86px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .coin-rim { animation: none; }
-    }
-  </style>
-</head>
-<body>
-  <header class="site-header">
-    <div class="container nav-bar">
-      <a href="index.html" class="brand" aria-label="Rıdvan KENGER Ana Sayfa">
-        <span class="coin-stage" id="coinStage">
-          <span class="coin-rim" aria-hidden="true"></span>
-          <span class="brand-logo-wrap" aria-hidden="true">
-            <img src="assets/rk-logo.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
-            <span class="brand-logo-fallback" style="display:none;">RK</span>
-          </span>
-        </span>
-      </a>
-
-      <nav class="water-nav" id="waterNav" aria-label="Primary">
-        <span class="water-surface" id="waterSurface" aria-hidden="true"></span>
-        <span class="water-glider" id="waterGlider" aria-hidden="true"></span>
-        <a href="index.html" class="active" data-i18n="nav_home">Ben Kimim?</a>
-        <a href="egitim-kariyer.html" data-i18n="nav_career">Kariyer Hayatım</a>
-        <a href="calismalar.html" data-i18n="nav_work">Ürünlerim</a>
-        <a href="iletisim.html" data-i18n="nav_contact">İletişim</a>
-      </nav>
-
-      <div class="nav-actions">
-        <button class="lang-pill" id="langToggle" type="button">EN</button>
-        <button class="theme-circle" id="themeToggle" type="button" aria-label="Toggle theme">☀️</button>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="mobileDrawer">☰</button>
-      </div>
-    </div>
-
-    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile" hidden>
-      <a href="index.html" data-i18n="nav_home">Ben Kimim?</a>
-      <a href="egitim-kariyer.html" data-i18n="nav_career">Kariyer Hayatım</a>
-      <a href="calismalar.html" data-i18n="nav_work">Ürünlerim</a>
-      <a href="iletisim.html" data-i18n="nav_contact">İletişim</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="container hero">
-      <div>
-        <div class="eyebrow" data-i18n="eyebrow">Sistem Destek &amp; Süreç İyileştirme • MBA</div>
-        <h1 data-i18n="hero_title">Teknik operasyonları iş hedefleriyle buluşturan bir profil.</h1>
-        <p class="hero-sub" data-i18n="hero_sub">
-          10 yılı aşkın telekomünikasyon, BT sistem destek, yazılım test ve operasyonel süreç yönetimi tecrübeme sahibim. Bilgisayar Programcılığı altyapısını İşletme Lisansı ve MBA eğitimiyle birleştiriyor; 5.000+ kullanıcılı ağlarda SLA odaklı çözüm, Splunk/SolarWinds log analitiği, RPA otomasyonu ve veri tabanı yönetimi alanlarında çalışıyorum.
-        </p>
-        <div class="pill-row">
-          <span class="pill" data-i18n="p1">Turkcell Global Bilgi • Uygulama Operasyonları (2024–)</span>
-          <span class="pill" data-i18n="p2">RPA, Python, SQL Server &amp; PostgreSQL</span>
-          <span class="pill" data-i18n="p3">İngilizce: Okuma/Yazma İyi</span>
-        </div>
-        <div class="hero-actions">
-          <a href="egitim-kariyer.html" class="btn btn-primary" data-i18n="cta_career">Kariyer Hayatım</a>
-          <a href="calismalar.html" class="btn" data-i18n="cta_work">Ürünlerim</a>
-          <a href="iletisim.html" class="btn" data-i18n="cta_contact">İletişim</a>
-        </div>
-      </div>
-
-      <aside class="hero-card">
-        <h2 data-i18n="summary_title">Özet</h2>
-        <div class="stat-grid">
-          <div class="stat"><strong>10+ Yıl</strong><span data-i18n="s_exp">BT &amp; Operasyon</span></div>
-          <div class="stat"><strong>5.000+</strong><span data-i18n="s_users">Bayi &amp; Kurumsal</span></div>
-          <div class="stat"><strong>MBA</strong><span data-i18n="s_edu">İstanbul Üniv.</span></div>
-          <div class="stat"><strong>L1–L2 / RPA</strong><span data-i18n="s_lang">SLA &amp; Otomasyon</span></div>
-        </div>
-      </aside>
-    </section>
-
-    <section class="container grid-3">
-      <article class="card">
-        <h3 data-i18n="c1_t">Kariyer Hayatım</h3>
-        <p data-i18n="c1_d">Turkcell Global Bilgi ve Erlab Tech deneyimleri; İstanbul, Anadolu ve Dumlupınar üniversiteleri eğitim geçmişi.</p>
-        <a href="egitim-kariyer.html" class="card-link" data-i18n="open_tab">Sekmeye Git →</a>
-      </article>
-      <article class="card">
-        <h3 data-i18n="c2_t">Ürünlerim</h3>
-        <p data-i18n="c2_d">Yörünge Kilidi oyun prototipi ve rutin işleri robotlara devreden otomasyon yaklaşımları.</p>
-        <a href="calismalar.html" class="card-link" data-i18n="open_tab">Sekmeye Git →</a>
-      </article>
-      <article class="card">
-        <h3 data-i18n="c3_t">İletişim</h3>
-        <p data-i18n="c3_d">E-posta, LinkedIn, X ve Instagram üzerinden doğrudan bağlantı noktaları.</p>
-        <a href="iletisim.html" class="card-link" data-i18n="open_tab">Sekmeye Git →</a>
-      </article>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-row">
-      <div class="footer-links">
-        <a href="iletisim.html" data-i18n="nav_contact">İletişim</a>
-        <button type="button" class="link-btn" id="openPrivacy" data-i18n="privacy_link">Gizlilik Politikası</button>
-      </div>
-    </div>
-  </footer>
-
-  <dialog id="privacyModal">
-    <div class="modal-head">
-      <h3 data-i18n="privacy_title">Gizlilik Politikası</h3>
-      <button type="button" class="lang-pill" id="closePrivacy">✕</button>
-    </div>
-    <div class="modal-body">
-      <p data-i18n="privacy_p1">Bu sitede açık telefon, adres veya referans iletişim bilgisi yayınlanmaz. Tema ve dil tercihleri yalnızca tarayıcınızdaki localStorage alanında saklanır.</p>
-      <p data-i18n="privacy_p2">İletişim: rdvankenger@gmail.com</p>
-    </div>
-  </dialog>
-
-  <script>
-    const dict = {
-      tr: {
-        nav_home: "Ben Kimim?", nav_career: "Kariyer Hayatım", nav_work: "Ürünlerim", nav_contact: "İletişim",
-        eyebrow: "Sistem Destek & Süreç İyileştirme • MBA",
-        hero_title: "Teknik operasyonları iş hedefleriyle buluşturan bir profil.",
-        hero_sub: "10 yılı aşkın telekomünikasyon, BT sistem destek, yazılım test ve operasyonel süreç yönetimi tecrübeme sahibim. Bilgisayar Programcılığı altyapısını İşletme Lisansı ve MBA eğitimiyle birleştiriyor; 5.000+ kullanıcılı ağlarda SLA odaklı çözüm, Splunk/SolarWinds log analitiği, RPA otomasyonu ve veri tabanı yönetimi alanlarında çalışıyorum.",
-        p1: "Turkcell Global Bilgi • Uygulama Operasyonları (2024–)", p2: "RPA, Python, SQL Server & PostgreSQL", p3: "İngilizce: Okuma/Yazma İyi",
-        cta_career: "Kariyer Hayatım", cta_work: "Ürünlerim", cta_contact: "İletişim",
-        summary_title: "Özet", s_exp: "BT & Operasyon", s_users: "Bayi & Kurumsal", s_edu: "İstanbul Üniv.", s_lang: "SLA & Otomasyon",
-        c1_t: "Kariyer Hayatım", c1_d: "Turkcell Global Bilgi ve Erlab Tech deneyimleri; İstanbul, Anadolu ve Dumlupınar üniversiteleri eğitim geçmişi.",
-        c2_t: "Ürünlerim", c2_d: "Yörünge Kilidi oyun prototipi ve rutin işleri robotlara devreden otomasyon yaklaşımları.",
-        c3_t: "İletişim", c3_d: "E-posta, LinkedIn, X ve Instagram üzerinden doğrudan bağlantı noktaları.",
-        open_tab: "Sekmeye Git →", privacy_link: "Gizlilik Politikası", privacy_title: "Gizlilik Politikası",
-        privacy_p1: "Bu sitede açık telefon, adres veya referans iletişim bilgisi yayınlanmaz. Tema ve dil tercihleri yalnızca tarayıcınızdaki localStorage alanında saklanır.",
-        privacy_p2: "İletişim: rdvankenger@gmail.com", toggle: "EN"
-      },
-      en: {
-        nav_home: "Who Am I?", nav_career: "Career Path", nav_work: "My Products", nav_contact: "Contact",
-        eyebrow: "System Support & Process Improvement • MBA",
-        hero_title: "Bridging technical operations with business outcomes.",
-        hero_sub: "10+ years of experience across telecom, IT support, QA testing, and process management. Combining Computer Programming with a Business degree and MBA across 5,000+ users, Splunk/SolarWinds log analytics, RPA, and databases.",
-        p1: "Turkcell Global Bilgi • Application Operations (2024–)", p2: "RPA, Python, SQL Server & PostgreSQL", p3: "English: Good Read/Write",
-        cta_career: "Career Path", cta_work: "My Products", cta_contact: "Contact",
-        summary_title: "Overview", s_exp: "IT & Operations", s_users: "Dealer & Enterprise", s_edu: "Istanbul Univ.", s_lang: "SLA & Automation",
-        c1_t: "Career Path", c1_d: "Turkcell Global Bilgi and Erlab Tech experience; Istanbul, Anadolu, and Dumlupınar education.",
-        c2_t: "My Products", c2_d: "Orbital Lock prototype and RPA-driven operational automation.",
-        c3_t: "Contact", c3_d: "Direct links for Email, LinkedIn, X, and Instagram.",
-        open_tab: "Open Tab →", privacy_link: "Privacy Policy", privacy_title: "Privacy Policy",
-        privacy_p1: "No public phone number, street address, or reference contact details are published here. Theme and language choices stay in localStorage.",
-        privacy_p2: "Contact: rdvankenger@gmail.com", toggle: "TR"
-      }
-    };
-
-    const htmlEl = document.documentElement;
-    const waterNav = document.getElementById("waterNav");
-    const waterSurface = document.getElementById("waterSurface");
-    const waterGlider = document.getElementById("waterGlider");
-    const navLinks = Array.from(waterNav.querySelectorAll("a"));
-
-    const coinStage = document.getElementById("coinStage");
-    if (coinStage) {
-      coinStage.addEventListener("pointermove", (e) => {
-        const r = coinStage.getBoundingClientRect();
-        const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-        const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
-        coinStage.style.transform = `rotateX(${(-ny * 14).toFixed(1)}deg) rotateY(${(nx * 16).toFixed(1)}deg)`;
-      });
-      coinStage.addEventListener("pointerleave", () => {
-        coinStage.style.transform = "";
-      });
-    }
-
-    const spring = {
-      x: 0, width: 0, vx: 0, vw: 0,
-      targetX: 0, targetWidth: 0, initialized: false,
-      stiffness: 240, damping: 17
-    };
-
-    function computeTarget(el) {
-      const navRect = waterNav.getBoundingClientRect();
-      const linkRect = el.getBoundingClientRect();
-      return { x: linkRect.left - navRect.left, width: linkRect.width };
-    }
-
-    function setGliderTarget(el, immediate = false) {
-      if (!el) return;
-      const t = computeTarget(el);
-      spring.targetX = t.x;
-      spring.targetWidth = t.width;
-      if (!spring.initialized || immediate) {
-        spring.x = t.x; spring.width = t.width; spring.vx = 0; spring.vw = 0;
-        spring.initialized = true;
-      }
-      waterGlider.style.opacity = "1";
-    }
-
-    let lastTime = performance.now();
-    function stepSpring(now) {
-      const dt = Math.min((now - lastTime) / 1000, 0.032);
-      lastTime = now;
-      const ax = (spring.targetX - spring.x) * spring.stiffness - spring.vx * spring.damping;
-      const aw = (spring.targetWidth - spring.width) * spring.stiffness - spring.vw * spring.damping;
-      spring.vx += ax * dt; spring.vw += aw * dt;
-      spring.x += spring.vx * dt; spring.width += spring.vw * dt;
-      const stretch = Math.min(1.08, 1 + Math.abs(spring.vx) * 0.00014);
-      waterGlider.style.width = `${Math.max(24, spring.width)}px`;
-      waterGlider.style.transform = `translate3d(${spring.x}px, 0, 0) scaleX(${stretch})`;
-      requestAnimationFrame(stepSpring);
-    }
-    requestAnimationFrame(stepSpring);
-
-    function spawnWaterRipples(clientX, clientY, strong = false) {
-      const rect = waterNav.getBoundingClientRect();
-      const x = clientX - rect.left, y = clientY - rect.top;
-      const baseSize = strong ? 34 : 24;
-      [["water-ripple", baseSize], ["water-ripple ring-secondary", baseSize * 0.72]].forEach(([cls, sz]) => {
-        const el = document.createElement("span");
-        el.className = cls;
-        el.style.width = `${sz}px`; el.style.height = `${sz}px`;
-        el.style.left = `${x}px`; el.style.top = `${y}px`;
-        waterSurface.appendChild(el);
-        el.addEventListener("animationend", () => el.remove(), { once: true });
-      });
-    }
-
-    let lastRippleTime = 0, lastLink = null;
-    waterNav.addEventListener("pointermove", (e) => {
-      const link = e.target.closest("a");
-      if (!link) return;
-      setGliderTarget(link);
-      const now = performance.now(), changed = lastLink !== link;
-      if (changed || now - lastRippleTime > 130) {
-        spawnWaterRipples(e.clientX, e.clientY, changed);
-        lastRippleTime = now; lastLink = link;
-      }
-    });
-    waterNav.addEventListener("pointerdown", (e) => {
-      const link = e.target.closest("a");
-      if (!link) return;
-      setGliderTarget(link); spring.vx += 180;
-      spawnWaterRipples(e.clientX, e.clientY, true);
-    });
-    waterNav.addEventListener("pointerleave", () => {
-      lastLink = null;
-      setGliderTarget(waterNav.querySelector("a.active") || navLinks[0]);
-    });
-    window.addEventListener("resize", () => setGliderTarget(waterNav.querySelector("a.active") || navLinks[0], true));
-
-    function setTheme(t) {
-      htmlEl.setAttribute("data-theme", t);
-      localStorage.setItem("rk_theme", t);
-      document.getElementById("themeToggle").textContent = t === "dark" ? "☀️" : "🌙";
-    }
-    function setLang(l) {
-      const m = dict[l] || dict.tr;
-      htmlEl.setAttribute("lang", l); localStorage.setItem("rk_lang", l);
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const k = el.getAttribute("data-i18n");
-        if (m[k]) el.textContent = m[k];
-      });
-      document.getElementById("langToggle").textContent = m.toggle;
-      requestAnimationFrame(() => setGliderTarget(waterNav.querySelector("a.active") || navLinks[0], true));
-    }
-
-    setTheme(localStorage.getItem("rk_theme") || "dark");
-    setLang(localStorage.getItem("rk_lang") || "tr");
-    requestAnimationFrame(() => setGliderTarget(waterNav.querySelector("a.active") || navLinks[0], true));
-
-    document.getElementById("themeToggle").onclick = () => setTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
-    document.getElementById("langToggle").onclick = () => setLang(htmlEl.getAttribute("lang") === "tr" ? "en" : "tr");
-
-    const drawer = document.getElementById("mobileDrawer"), toggle = document.getElementById("menuToggle");
-    toggle.onclick = () => {
-      const open = !drawer.hasAttribute("hidden");
-      drawer.toggleAttribute("hidden", open);
-      toggle.setAttribute("aria-expanded", String(!open));
-      toggle.textContent = open ? "☰" : "✕";
-    };
-
-    const modal = document.getElementById("privacyModal");
-    document.getElementById("openPrivacy").onclick = () => modal.showModal();
-    document.getElementById("closePrivacy").onclick = () => modal.close();
-    modal.onclick = (e) => { if (e.target === modal) modal.close(); };
-  </script>
-</body>
-</html>
+    .stat span { font-size
