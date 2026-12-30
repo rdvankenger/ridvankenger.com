@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rıdvan KENGER — Dijital Profil, Otomasyon &amp; Oyunlar</title>
-  <meta name="description" content="Rıdvan KENGER dijital profili: 10+ yıl BT sistem ve uygulama operasyonları deneyimi, otomasyon çalışmaları ve bağımsız oyunlar." />
+  <title>Rıdvan KENGER — Dijital Profil, Otomasyon &amp; Ürünler</title>
+  <meta name="description" content="Rıdvan KENGER dijital profili: 10+ yıl BT sistem ve uygulama operasyonları deneyimi, otomasyon çalışmaları ve bağımsız ürünler." />
   <style>
     :root {
       --bg: #0b111e;
@@ -73,31 +73,46 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      min-height: 70px;
+      min-height: 72px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       font-weight: 700;
       font-size: 1rem;
       white-space: nowrap;
     }
 
-    .brand-mark {
-      width: 34px;
-      height: 34px;
+    .brand-logo-wrap {
+      position: relative;
+      width: 42px;
+      height: 42px;
       border-radius: 999px;
+      overflow: hidden;
+      border: 1.5px solid color-mix(in srgb, var(--gold) 65%, var(--accent) 35%);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
+      background: #081120;
       display: grid;
       place-items: center;
-      background: var(--accent);
-      color: #06101d;
-      font-size: 0.82rem;
-      font-weight: 800;
+      flex-shrink: 0;
     }
 
-    /* Su zemini + fizik tabanlı yaylanan glider + katmanlı dalga halkaları */
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-logo-fallback {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+
     .water-nav {
       position: relative;
       display: inline-flex;
@@ -155,10 +170,6 @@
       font-weight: 600;
     }
 
-    .water-nav a:active {
-      transform: scale(0.95);
-    }
-
     .water-ripple {
       position: absolute;
       border-radius: 999px;
@@ -176,17 +187,9 @@
     }
 
     @keyframes waterRipple {
-      0% {
-        opacity: 0.95;
-        transform: translate(-50%, -50%) scale(0.1);
-      }
-      65% {
-        opacity: 0.45;
-      }
-      100% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(4.4);
-      }
+      0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.1); }
+      65% { opacity: 0.45; }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(4.4); }
     }
 
     .nav-actions {
@@ -240,11 +243,11 @@
     .mobile-drawer a:hover { background: var(--accent-soft); color: var(--text); }
 
     .hero {
-      padding: 76px 0 56px;
+      padding: 72px 0 44px;
       display: grid;
-      grid-template-columns: 1.4fr 0.9fr;
+      grid-template-columns: 1.38fr 0.92fr;
       gap: 28px;
-      align-items: center;
+      align-items: start;
     }
 
     .eyebrow {
@@ -259,7 +262,7 @@
     }
 
     h1 {
-      font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+      font-size: clamp(2.05rem, 4.2vw, 3.1rem);
       line-height: 1.12;
       letter-spacing: -0.025em;
       margin-bottom: 14px;
@@ -267,9 +270,25 @@
 
     .hero-sub {
       color: var(--text-muted);
-      font-size: 1.06rem;
-      max-width: 60ch;
-      margin-bottom: 26px;
+      font-size: 1.03rem;
+      max-width: 62ch;
+      margin-bottom: 18px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .pill {
+      font-size: 0.8rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text);
     }
 
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -342,7 +361,7 @@
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 30px 0 44px;
+      padding: 28px 0 42px;
       color: var(--text-muted);
       font-size: 0.9rem;
     }
@@ -351,8 +370,8 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      justify-content: flex-end;
+      gap: 18px;
     }
 
     .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
@@ -383,7 +402,10 @@
   <header class="site-header">
     <div class="container nav-bar">
       <a href="index.html" class="brand">
-        <span class="brand-mark">RK</span>
+        <span class="brand-logo-wrap" aria-hidden="true">
+          <img src="assets/rk-logo.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+          <span class="brand-logo-fallback" style="display:none;">RK</span>
+        </span>
         <span>Rıdvan KENGER</span>
       </a>
 
@@ -414,11 +436,16 @@
   <main>
     <section class="container hero">
       <div>
-        <div class="eyebrow" data-i18n="eyebrow">Dijital Profil • Otomasyon • Bağımsız Ürünler</div>
-        <h1 data-i18n="hero_title">Beni klasik bir CV yerine üretim ve deneyimlerimden tanıyın.</h1>
+        <div class="eyebrow" data-i18n="eyebrow">Sistem Destek &amp; Süreç İyileştirme • MBA</div>
+        <h1 data-i18n="hero_title">Teknik operasyonları iş hedefleriyle buluşturan bir profil.</h1>
         <p class="hero-sub" data-i18n="hero_sub">
-          10 yılı aşkın telekomünikasyon, BT sistem destek, yazılım test ve operasyonel süreç yönetimi tecrübemi MBA altyapısıyla birleştiriyorum. Kurumsal otomasyonların yanında bağımsız web ve mobil ürünler geliştiriyorum.
+          10 yılı aşkın telekomünikasyon, BT sistem destek, yazılım test ve operasyonel süreç yönetimi tecrübeme sahibim. Bilgisayar Programcılığı altyapısını İşletme Lisansı ve MBA eğitimiyle birleştiriyor; 5.000+ kullanıcılı ağlarda SLA odaklı çözüm, Splunk/SolarWinds log analitiği, RPA otomasyonu ve veri tabanı yönetimi alanlarında çalışıyorum.
         </p>
+        <div class="pill-row">
+          <span class="pill" data-i18n="p1">Turkcell Global Bilgi • Uygulama Operasyonları (2024–)</span>
+          <span class="pill" data-i18n="p2">RPA, Python, SQL Server &amp; PostgreSQL</span>
+          <span class="pill" data-i18n="p3">İngilizce: Okuma/Yazma İyi</span>
+        </div>
         <div class="hero-actions">
           <a href="egitim-kariyer.html" class="btn btn-primary" data-i18n="cta_career">Kariyer Hayatım</a>
           <a href="calismalar.html" class="btn" data-i18n="cta_work">Ürünlerim</a>
@@ -430,9 +457,9 @@
         <h2 data-i18n="summary_title">Özet</h2>
         <div class="stat-grid">
           <div class="stat"><strong>10+ Yıl</strong><span data-i18n="s_exp">BT &amp; Operasyon</span></div>
-          <div class="stat"><strong>5.000+</strong><span data-i18n="s_users">Kullanıcı Ağı</span></div>
+          <div class="stat"><strong>5.000+</strong><span data-i18n="s_users">Bayi &amp; Kurumsal</span></div>
           <div class="stat"><strong>MBA</strong><span data-i18n="s_edu">İstanbul Üniv.</span></div>
-          <div class="stat"><strong>TR / EN</strong><span data-i18n="s_lang">İki Dilli Profil</span></div>
+          <div class="stat"><strong>L1–L2 / RPA</strong><span data-i18n="s_lang">SLA &amp; Otomasyon</span></div>
         </div>
       </aside>
     </section>
@@ -440,12 +467,12 @@
     <section class="container grid-3">
       <article class="card">
         <h3 data-i18n="c1_t">Kariyer Hayatım</h3>
-        <p data-i18n="c1_d">Uygulama operasyonları, sistem uzmanlığı, yazılım test geçmişi ve eğitim yolculuğum.</p>
+        <p data-i18n="c1_d">Turkcell Global Bilgi ve Erlab Tech deneyimleri; İstanbul, Anadolu ve Dumlupınar üniversiteleri eğitim geçmişi.</p>
         <a href="egitim-kariyer.html" class="card-link" data-i18n="open_tab">Sekmeye Git →</a>
       </article>
       <article class="card">
         <h3 data-i18n="c2_t">Ürünlerim</h3>
-        <p data-i18n="c2_d">Yörünge Kilidi oyun prototipi ve RPA, log analitiği ile otomasyon çalışmalarım.</p>
+        <p data-i18n="c2_d">Yörünge Kilidi oyun prototipi ve rutin işleri robotlara devreden otomasyon yaklaşımları.</p>
         <a href="calismalar.html" class="card-link" data-i18n="open_tab">Sekmeye Git →</a>
       </article>
       <article class="card">
@@ -458,7 +485,6 @@
 
   <footer>
     <div class="container footer-row">
-      <div><strong>Rıdvan KENGER</strong> • ridvankenger.com</div>
       <div class="footer-links">
         <a href="iletisim.html" data-i18n="nav_contact">İletişim</a>
         <button type="button" class="link-btn" id="openPrivacy" data-i18n="privacy_link">Gizlilik Politikası</button>
@@ -481,13 +507,14 @@
     const dict = {
       tr: {
         nav_home: "Ben Kimim?", nav_career: "Kariyer Hayatım", nav_work: "Ürünlerim", nav_contact: "İletişim",
-        eyebrow: "Dijital Profil • Otomasyon • Bağımsız Ürünler",
-        hero_title: "Beni klasik bir CV yerine üretim ve deneyimlerimden tanıyın.",
-        hero_sub: "10 yılı aşkın telekomünikasyon, BT sistem destek, yazılım test ve operasyonel süreç yönetimi tecrübemi MBA altyapısıyla birleştiriyorum. Kurumsal otomasyonların yanında bağımsız web ve mobil ürünler geliştiriyorum.",
+        eyebrow: "Sistem Destek & Süreç İyileştirme • MBA",
+        hero_title: "Teknik operasyonları iş hedefleriyle buluşturan bir profil.",
+        hero_sub: "10 yılı aşkın telekomünikasyon, BT sistem destek, yazılım test ve operasyonel süreç yönetimi tecrübeme sahibim. Bilgisayar Programcılığı altyapısını İşletme Lisansı ve MBA eğitimiyle birleştiriyor; 5.000+ kullanıcılı ağlarda SLA odaklı çözüm, Splunk/SolarWinds log analitiği, RPA otomasyonu ve veri tabanı yönetimi alanlarında çalışıyorum.",
+        p1: "Turkcell Global Bilgi • Uygulama Operasyonları (2024–)", p2: "RPA, Python, SQL Server & PostgreSQL", p3: "İngilizce: Okuma/Yazma İyi",
         cta_career: "Kariyer Hayatım", cta_work: "Ürünlerim", cta_contact: "İletişim",
-        summary_title: "Özet", s_exp: "BT & Operasyon", s_users: "Kullanıcı Ağı", s_edu: "İstanbul Üniv.", s_lang: "İki Dilli Profil",
-        c1_t: "Kariyer Hayatım", c1_d: "Uygulama operasyonları, sistem uzmanlığı, yazılım test geçmişi ve eğitim yolculuğum.",
-        c2_t: "Ürünlerim", c2_d: "Yörünge Kilidi oyun prototipi ve RPA, log analitiği ile otomasyon çalışmalarım.",
+        summary_title: "Özet", s_exp: "BT & Operasyon", s_users: "Bayi & Kurumsal", s_edu: "İstanbul Üniv.", s_lang: "SLA & Otomasyon",
+        c1_t: "Kariyer Hayatım", c1_d: "Turkcell Global Bilgi ve Erlab Tech deneyimleri; İstanbul, Anadolu ve Dumlupınar üniversiteleri eğitim geçmişi.",
+        c2_t: "Ürünlerim", c2_d: "Yörünge Kilidi oyun prototipi ve rutin işleri robotlara devreden otomasyon yaklaşımları.",
         c3_t: "İletişim", c3_d: "E-posta, LinkedIn, X ve Instagram üzerinden doğrudan bağlantı noktaları.",
         open_tab: "Sekmeye Git →", privacy_link: "Gizlilik Politikası", privacy_title: "Gizlilik Politikası",
         privacy_p1: "Bu sitede açık telefon, adres veya referans iletişim bilgisi yayınlanmaz. Tema ve dil tercihleri yalnızca tarayıcınızdaki localStorage alanında saklanır.",
@@ -495,13 +522,14 @@
       },
       en: {
         nav_home: "Who Am I?", nav_career: "Career Path", nav_work: "My Products", nav_contact: "Contact",
-        eyebrow: "Digital Profile • Automation • Indie Products",
-        hero_title: "Get to know me through my work instead of a static CV.",
-        hero_sub: "Combining 10+ years of telecom, IT support, QA testing, and operations management with an MBA background, alongside independent web and mobile products.",
+        eyebrow: "System Support & Process Improvement • MBA",
+        hero_title: "Bridging technical operations with business outcomes.",
+        hero_sub: "10+ years of experience across telecom, IT support, QA testing, and process management. Combining Computer Programming with a Business degree and MBA across 5,000+ users, Splunk/SolarWinds log analytics, RPA, and databases.",
+        p1: "Turkcell Global Bilgi • Application Operations (2024–)", p2: "RPA, Python, SQL Server & PostgreSQL", p3: "English: Good Read/Write",
         cta_career: "Career Path", cta_work: "My Products", cta_contact: "Contact",
-        summary_title: "Overview", s_exp: "IT & Operations", s_users: "User Scale", s_edu: "Istanbul Univ.", s_lang: "Bilingual Profile",
-        c1_t: "Career Path", c1_d: "Application operations, systems engineering, QA testing history, and education.",
-        c2_t: "My Products", c2_d: "Orbital Lock prototype plus RPA, log analytics, and automation work.",
+        summary_title: "Overview", s_exp: "IT & Operations", s_users: "Dealer & Enterprise", s_edu: "Istanbul Univ.", s_lang: "SLA & Automation",
+        c1_t: "Career Path", c1_d: "Turkcell Global Bilgi and Erlab Tech experience; Istanbul, Anadolu, and Dumlupınar education.",
+        c2_t: "My Products", c2_d: "Orbital Lock prototype and RPA-driven operational automation.",
         c3_t: "Contact", c3_d: "Direct links for Email, LinkedIn, X, and Instagram.",
         open_tab: "Open Tab →", privacy_link: "Privacy Policy", privacy_title: "Privacy Policy",
         privacy_p1: "No public phone number, street address, or reference contact details are published here. Theme and language choices stay in localStorage.",
@@ -515,26 +543,16 @@
     const waterGlider = document.getElementById("waterGlider");
     const navLinks = Array.from(waterNav.querySelectorAll("a"));
 
-    // Gerçek yay (spring) fiziği ile glider durumu
     const spring = {
-      x: 0,
-      width: 0,
-      vx: 0,
-      vw: 0,
-      targetX: 0,
-      targetWidth: 0,
-      initialized: false,
-      stiffness: 240,
-      damping: 17
+      x: 0, width: 0, vx: 0, vw: 0,
+      targetX: 0, targetWidth: 0, initialized: false,
+      stiffness: 240, damping: 17
     };
 
     function computeTarget(el) {
       const navRect = waterNav.getBoundingClientRect();
       const linkRect = el.getBoundingClientRect();
-      return {
-        x: linkRect.left - navRect.left,
-        width: linkRect.width
-      };
+      return { x: linkRect.left - navRect.left, width: linkRect.width };
     }
 
     function setGliderTarget(el, immediate = false) {
@@ -543,10 +561,7 @@
       spring.targetX = t.x;
       spring.targetWidth = t.width;
       if (!spring.initialized || immediate) {
-        spring.x = t.x;
-        spring.width = t.width;
-        spring.vx = 0;
-        spring.vw = 0;
+        spring.x = t.x; spring.width = t.width; spring.vx = 0; spring.vw = 0;
         spring.initialized = true;
       }
       waterGlider.style.opacity = "1";
@@ -556,95 +571,62 @@
     function stepSpring(now) {
       const dt = Math.min((now - lastTime) / 1000, 0.032);
       lastTime = now;
-
       const ax = (spring.targetX - spring.x) * spring.stiffness - spring.vx * spring.damping;
       const aw = (spring.targetWidth - spring.width) * spring.stiffness - spring.vw * spring.damping;
-      spring.vx += ax * dt;
-      spring.vw += aw * dt;
-      spring.x += spring.vx * dt;
-      spring.width += spring.vw * dt;
-
-      // Geçiş hızına göre hafif esneme (squash & stretch)
+      spring.vx += ax * dt; spring.vw += aw * dt;
+      spring.x += spring.vx * dt; spring.width += spring.vw * dt;
       const stretch = Math.min(1.08, 1 + Math.abs(spring.vx) * 0.00014);
       waterGlider.style.width = `${Math.max(24, spring.width)}px`;
       waterGlider.style.transform = `translate3d(${spring.x}px, 0, 0) scaleX(${stretch})`;
-
       requestAnimationFrame(stepSpring);
     }
     requestAnimationFrame(stepSpring);
 
     function spawnWaterRipples(clientX, clientY, strong = false) {
       const rect = waterNav.getBoundingClientRect();
-      const x = clientX - rect.left;
-      const y = clientY - rect.top;
+      const x = clientX - rect.left, y = clientY - rect.top;
       const baseSize = strong ? 34 : 24;
-
-      const r1 = document.createElement("span");
-      r1.className = "water-ripple";
-      r1.style.width = `${baseSize}px`;
-      r1.style.height = `${baseSize}px`;
-      r1.style.left = `${x}px`;
-      r1.style.top = `${y}px`;
-      waterSurface.appendChild(r1);
-      r1.addEventListener("animationend", () => r1.remove(), { once: true });
-
-      const r2 = document.createElement("span");
-      r2.className = "water-ripple ring-secondary";
-      r2.style.width = `${baseSize * 0.72}px`;
-      r2.style.height = `${baseSize * 0.72}px`;
-      r2.style.left = `${x}px`;
-      r2.style.top = `${y}px`;
-      waterSurface.appendChild(r2);
-      r2.addEventListener("animationend", () => r2.remove(), { once: true });
+      [["water-ripple", baseSize], ["water-ripple ring-secondary", baseSize * 0.72]].forEach(([cls, sz]) => {
+        const el = document.createElement("span");
+        el.className = cls;
+        el.style.width = `${sz}px`; el.style.height = `${sz}px`;
+        el.style.left = `${x}px`; el.style.top = `${y}px`;
+        waterSurface.appendChild(el);
+        el.addEventListener("animationend", () => el.remove(), { once: true });
+      });
     }
 
-    let lastRippleTime = 0;
-    let lastLink = null;
-
+    let lastRippleTime = 0, lastLink = null;
     waterNav.addEventListener("pointermove", (e) => {
       const link = e.target.closest("a");
       if (!link) return;
       setGliderTarget(link);
-
-      const now = performance.now();
-      const changedLink = lastLink !== link;
-      if (changedLink || now - lastRippleTime > 130) {
-        spawnWaterRipples(e.clientX, e.clientY, changedLink);
-        lastRippleTime = now;
-        lastLink = link;
+      const now = performance.now(), changed = lastLink !== link;
+      if (changed || now - lastRippleTime > 130) {
+        spawnWaterRipples(e.clientX, e.clientY, changed);
+        lastRippleTime = now; lastLink = link;
       }
     });
-
     waterNav.addEventListener("pointerdown", (e) => {
       const link = e.target.closest("a");
       if (!link) return;
-      setGliderTarget(link);
-      // Tıklamada ekstra yay ivmesi + güçlü dalga
-      spring.vx += 180;
+      setGliderTarget(link); spring.vx += 180;
       spawnWaterRipples(e.clientX, e.clientY, true);
     });
-
     waterNav.addEventListener("pointerleave", () => {
       lastLink = null;
-      const active = waterNav.querySelector("a.active") || navLinks[0];
-      setGliderTarget(active);
+      setGliderTarget(waterNav.querySelector("a.active") || navLinks[0]);
     });
-
-    window.addEventListener("resize", () => {
-      const active = waterNav.querySelector("a.active") || navLinks[0];
-      setGliderTarget(active, true);
-    });
+    window.addEventListener("resize", () => setGliderTarget(waterNav.querySelector("a.active") || navLinks[0], true));
 
     function setTheme(t) {
       htmlEl.setAttribute("data-theme", t);
       localStorage.setItem("rk_theme", t);
       document.getElementById("themeToggle").textContent = t === "dark" ? "☀️" : "🌙";
     }
-
     function setLang(l) {
       const m = dict[l] || dict.tr;
-      htmlEl.setAttribute("lang", l);
-      localStorage.setItem("rk_lang", l);
+      htmlEl.setAttribute("lang", l); localStorage.setItem("rk_lang", l);
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const k = el.getAttribute("data-i18n");
         if (m[k]) el.textContent = m[k];
