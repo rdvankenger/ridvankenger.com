@@ -17,7 +17,10 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      font-size: 120%; /* Tüm metin ve rem ölçüleri %20 büyütüldü */
+    }
 
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -32,7 +35,7 @@
     /* ÜST BAR */
     .topbar {
       width: 100%;
-      padding: 24px 48px;
+      padding: 28px 56px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -41,8 +44,26 @@
     }
 
     .brand {
-      font-size: 1.35rem;
-      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s ease;
+    }
+
+    .brand:hover { transform: scale(1.06); }
+
+    /* Beyaz zemini şeffaflaştırıp siyah logoyu crisp beyaz yapar */
+    .brand-logo {
+      height: 54px;
+      width: auto;
+      display: block;
+      filter: invert(1);
+      mix-blend-mode: screen;
+    }
+
+    .brand-fallback {
+      font-size: 1.5rem;
+      font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--white);
     }
@@ -50,7 +71,7 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 24px;
     }
 
     .nav-link {
@@ -58,7 +79,7 @@
       font-weight: 600;
       color: var(--white);
       padding-bottom: 3px;
-      border-bottom: 1.5px solid transparent;
+      border-bottom: 2px solid transparent;
       transition: opacity 0.2s;
     }
 
@@ -70,7 +91,7 @@
     .nav-icons {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
     }
 
     .nav-icons a {
@@ -83,14 +104,14 @@
     }
 
     .nav-icons a:hover { transform: translateY(-2px); opacity: 1; }
-    .nav-icons svg { width: 17px; height: 17px; }
+    .nav-icons svg { width: 21px; height: 21px; }
 
     .live-btn {
       background: rgba(255, 255, 255, 0.18);
       border: 1.5px solid rgba(255, 255, 255, 0.65);
       color: var(--white);
       border-radius: 999px;
-      padding: 5px 13px;
+      padding: 6px 16px;
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
@@ -104,34 +125,34 @@
       display: none;
       background: #18181b;
       color: #f4f4f5;
-      padding: 20px 48px;
+      padding: 24px 56px;
       border-bottom: 3px solid var(--magenta);
     }
 
     .live-drawer.open { display: block; }
 
     .live-top {
-      max-width: 1080px;
-      margin: 0 auto 14px;
+      max-width: 1260px;
+      margin: 0 auto 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
     }
 
     .live-grid {
-      max-width: 1080px;
+      max-width: 1260px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      gap: 18px;
     }
 
     .live-box {
       background: #27272a;
-      border-radius: 10px;
-      padding: 14px 16px;
+      border-radius: 12px;
+      padding: 16px 20px;
     }
 
     .live-box h4 {
@@ -139,11 +160,11 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--orange);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .live-box p, .live-box li { font-size: 0.88rem; color: #e4e4e7; }
-    .live-box ul { padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
+    .live-box ul { padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
 
     /* BÖLÜM 1: HERO (TURUNCU) */
     .sec-orange {
@@ -152,20 +173,20 @@
     }
 
     .hero {
-      min-height: 78vh;
+      min-height: 82vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 24px 20px 70px;
+      padding: 28px 24px 84px;
     }
 
     .hero-title {
       font-size: clamp(2.4rem, 5.2vw, 3.8rem);
       font-weight: 500;
       letter-spacing: -0.02em;
-      margin-bottom: 32px;
+      margin-bottom: 38px;
       line-height: 1.2;
     }
 
@@ -177,18 +198,17 @@
 
     .brush-line {
       position: absolute;
-      left: -6px;
-      right: -6px;
-      bottom: -10px;
-      width: calc(100% + 12px);
-      height: 18px;
+      left: -8px;
+      right: -8px;
+      bottom: -12px;
+      width: calc(100% + 16px);
+      height: 22px;
       pointer-events: none;
     }
 
-    /* Çerçevesiz, turuncu zemine kaynaşan çizim portre */
     .hero-avatar {
-      width: 280px;
-      max-width: 78vw;
+      width: 336px;
+      max-width: 82vw;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -198,7 +218,7 @@
       width: 100%;
       height: auto;
       display: block;
-      border-radius: 20px;
+      border-radius: 24px;
     }
 
     .avatar-fallback {
@@ -208,20 +228,20 @@
     }
 
     .orange-divider {
-      max-width: 1040px;
+      max-width: 1240px;
       margin: 0 auto;
       height: 1px;
       background: rgba(255, 255, 255, 0.35);
     }
 
-    /* BÖLÜM 2: BEN KİMİM? (TURUNCU + BOYA SIÇRAMASI + BOBBLEHEAD) */
+    /* BÖLÜM 2: BEN KİMİM? */
     .about-wrap {
-      max-width: 1060px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 88px 24px 104px;
+      padding: 104px 28px 124px;
       display: grid;
       grid-template-columns: 0.95fr 1.05fr;
-      gap: 56px;
+      gap: 66px;
       align-items: center;
     }
 
@@ -230,12 +250,12 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 380px;
+      min-height: 450px;
     }
 
     .splash-svg {
       position: absolute;
-      width: 390px;
+      width: 468px;
       max-width: 100%;
       height: auto;
       z-index: 0;
@@ -244,7 +264,7 @@
     .about-photo {
       position: relative;
       z-index: 1;
-      height: 360px;
+      height: 430px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -256,14 +276,14 @@
       max-width: 100%;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.28));
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.28));
     }
 
     .hl-magenta {
       display: inline;
       background: var(--magenta);
       color: var(--white);
-      padding: 4px 12px;
+      padding: 5px 14px;
       line-height: 1.55;
       box-decoration-break: clone;
       -webkit-box-decoration-break: clone;
@@ -273,7 +293,7 @@
       display: inline;
       background: var(--orange);
       color: var(--white);
-      padding: 4px 12px;
+      padding: 5px 14px;
       line-height: 1.55;
       box-decoration-break: clone;
       -webkit-box-decoration-break: clone;
@@ -282,13 +302,13 @@
     .about-title {
       font-size: clamp(1.7rem, 3vw, 2.2rem);
       font-weight: 700;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
 
     .about-text p {
       font-size: 1.12rem;
       font-weight: 500;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       color: rgba(255, 255, 255, 0.96);
     }
 
@@ -302,14 +322,14 @@
     .sec-teal {
       background: var(--teal);
       color: var(--white);
-      padding: 96px 24px 104px;
+      padding: 112px 28px 124px;
     }
 
     .overlap-header {
-      max-width: 960px;
-      margin: 0 auto 56px;
+      max-width: 1140px;
+      margin: 0 auto 66px;
       position: relative;
-      min-height: 250px;
+      min-height: 290px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -319,19 +339,19 @@
       position: absolute;
       left: 8%;
       top: 0;
-      width: 370px;
-      height: 250px;
+      width: 440px;
+      height: 290px;
       background-color: var(--orange);
-      background-image: radial-gradient(rgba(255, 255, 255, 0.22) 2px, transparent 2px);
-      background-size: 22px 22px;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.22) 2.5px, transparent 2.5px);
+      background-size: 26px 26px;
       z-index: 0;
     }
 
     .overlap-title-right {
       position: relative;
       z-index: 1;
-      max-width: 520px;
-      margin-left: 160px;
+      max-width: 620px;
+      margin-left: 190px;
       font-size: clamp(1.6rem, 3.2vw, 2.3rem);
       font-weight: 700;
       line-height: 1.48;
@@ -341,25 +361,25 @@
       text-align: center;
       font-size: 1.1rem;
       font-weight: 500;
-      max-width: 680px;
-      margin: 0 auto 52px;
+      max-width: 800px;
+      margin: 0 auto 62px;
       color: rgba(255, 255, 255, 0.94);
     }
 
     .career-row {
-      max-width: 1080px;
+      max-width: 1260px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 28px;
+      gap: 34px;
     }
 
     .career-item { text-align: left; }
 
     .career-visual {
       position: relative;
-      height: 160px;
-      margin-bottom: 16px;
+      height: 192px;
+      margin-bottom: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -367,22 +387,22 @@
 
     .geo-circle-orange {
       position: absolute;
-      width: 112px;
-      height: 112px;
+      width: 134px;
+      height: 134px;
       border-radius: 50%;
       background: var(--orange);
-      left: 16%;
-      top: 16px;
+      left: 14%;
+      top: 18px;
     }
 
     .geo-circle-magenta {
       position: absolute;
-      width: 104px;
-      height: 104px;
+      width: 124px;
+      height: 124px;
       border-radius: 50%;
       background: var(--magenta);
-      right: 18%;
-      bottom: 10px;
+      right: 16%;
+      bottom: 12px;
     }
 
     .geo-card-inner {
@@ -390,11 +410,11 @@
       z-index: 2;
       background: var(--white);
       color: var(--ink);
-      padding: 16px 20px;
-      border-radius: 12px;
-      width: 82%;
+      padding: 20px 24px;
+      border-radius: 14px;
+      width: 84%;
       text-align: center;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
     }
 
     .geo-card-inner strong { display: block; font-size: 1rem; font-weight: 800; }
@@ -404,7 +424,7 @@
       font-size: 1.05rem;
       font-weight: 700;
       color: #0e2c31;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .career-item p {
@@ -416,22 +436,22 @@
     .sec-magenta {
       background: var(--magenta);
       color: var(--white);
-      padding: 96px 24px 104px;
+      padding: 112px 28px 124px;
     }
 
     .pattern-box-teal {
       position: absolute;
       right: 8%;
       top: 0;
-      width: 390px;
-      height: 250px;
+      width: 460px;
+      height: 290px;
       background-color: var(--teal);
       background-image: repeating-linear-gradient(
         -45deg,
         rgba(255, 255, 255, 0.14),
-        rgba(255, 255, 255, 0.14) 6px,
-        transparent 6px,
-        transparent 18px
+        rgba(255, 255, 255, 0.14) 7px,
+        transparent 7px,
+        transparent 22px
       );
       z-index: 0;
     }
@@ -439,29 +459,29 @@
     .overlap-title-left {
       position: relative;
       z-index: 1;
-      max-width: 500px;
-      margin-right: 170px;
+      max-width: 600px;
+      margin-right: 200px;
       font-size: clamp(1.6rem, 3.2vw, 2.3rem);
       font-weight: 700;
       line-height: 1.48;
     }
 
     .edu-grid {
-      max-width: 1080px;
+      max-width: 1260px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
+      gap: 28px;
     }
 
     .edu-card {
       background: rgba(0, 0, 0, 0.2);
       border: 2px solid rgba(255, 255, 255, 0.25);
-      border-radius: 12px;
-      padding: 28px 24px;
+      border-radius: 14px;
+      padding: 34px 28px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .edu-top {
@@ -475,8 +495,8 @@
       color: var(--white);
       font-size: 0.82rem;
       font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 6px;
+      padding: 5px 12px;
+      border-radius: 7px;
     }
 
     .edu-card h3 { font-size: 1.2rem; font-weight: 700; }
@@ -486,34 +506,34 @@
     .sec-products {
       background: var(--orange);
       color: var(--white);
-      padding: 96px 24px 64px;
+      padding: 112px 28px 76px;
       text-align: center;
     }
 
     .products-title {
       font-size: clamp(2rem, 4.2vw, 3rem);
       font-weight: 500;
-      margin-bottom: 52px;
+      margin-bottom: 62px;
     }
 
     .carousel-grid {
-      max-width: 1040px;
-      margin: 0 auto 32px;
+      max-width: 1240px;
+      margin: 0 auto 38px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
+      gap: 28px;
     }
 
     .memphis-card {
       position: relative;
-      height: 210px;
-      border: 2.5px solid var(--white);
+      height: 252px;
+      border: 3px solid var(--white);
       background: var(--orange);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 22px;
     }
 
     .memphis-card::before {
@@ -521,8 +541,8 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 88% 24%, var(--teal) 28px, transparent 29px),
-        radial-gradient(circle at 82% 82%, var(--magenta) 34px, transparent 35px),
+        radial-gradient(circle at 88% 24%, var(--teal) 34px, transparent 35px),
+        radial-gradient(circle at 82% 82%, var(--magenta) 40px, transparent 41px),
         linear-gradient(155deg, transparent 46%, var(--ink) 46%, var(--ink) 50%, transparent 50%);
       z-index: 0;
     }
@@ -530,8 +550,8 @@
     .memphis-card::after {
       content: "";
       position: absolute;
-      left: 8px;
-      top: 8px;
+      left: 10px;
+      top: 10px;
       width: 44%;
       height: 44%;
       background: var(--magenta);
@@ -544,27 +564,28 @@
       background: var(--white);
       color: var(--ink);
       width: 82%;
-      padding: 18px 14px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      padding: 22px 16px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
     }
 
-    .memphis-inner h3 { font-size: 1rem; font-weight: 800; margin-bottom: 4px; }
+    .memphis-inner h3 { font-size: 1rem; font-weight: 800; margin-bottom: 5px; }
     .memphis-inner span { font-size: 0.8rem; font-weight: 600; color: var(--magenta); display: block; }
 
     .carousel-arrows {
       display: flex;
       justify-content: center;
-      gap: 8px;
-      margin-bottom: 72px;
+      gap: 10px;
+      margin-bottom: 84px;
     }
 
     .arrow-btn {
-      width: 34px;
-      height: 34px;
+      width: 42px;
+      height: 42px;
       border: none;
-      border-radius: 4px;
+      border-radius: 5px;
       background: rgba(255, 255, 255, 0.88);
       color: var(--ink);
+      font-size: 1rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -576,14 +597,14 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
-      padding-top: 12px;
+      gap: 16px;
+      padding-top: 14px;
     }
 
     .footer-icons {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 20px;
     }
 
     .footer-icons a {
@@ -593,12 +614,13 @@
     }
 
     .footer-icons a:hover { transform: translateY(-2px); }
-    .footer-icons svg { width: 20px; height: 20px; }
+    .footer-icons svg { width: 24px; height: 24px; }
 
     .made-with { font-size: 0.86rem; opacity: 0.92; }
     .footer-name { font-size: 0.92rem; font-weight: 700; }
 
-    @media (max-width: 860px) {
+    @media (max-width: 960px) {
+      html { font-size: 108%; }
       .topbar { padding: 18px 20px; }
       .nav-link { display: none; }
       .about-wrap, .career-row, .edu-grid, .carousel-grid, .live-grid {
@@ -613,7 +635,10 @@
 
   <!-- ÜST BAR -->
   <header class="topbar">
-    <a href="#top" class="brand">Rıdvan</a>
+    <a href="#top" class="brand" aria-label="Rıdvan KENGER Ana Sayfa">
+      <img class="brand-logo" src="assets/Rk_logo3.png" alt="RK Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';" />
+      <span class="brand-fallback" style="display:none;">RK</span>
+    </a>
     <div class="nav-right">
       <a href="#top" class="nav-link active">Ana Sayfa</a>
       <a href="#ben-kimim" class="nav-link">Ben Kimim?</a>
@@ -642,7 +667,7 @@
   <div class="live-drawer" id="liveDrawer">
     <div class="live-top">
       <strong>Kartal / İstanbul Canlı Bilgi Paneli</strong>
-      <div style="display:flex;gap:10px;align-items:center;">
+      <div style="display:flex;gap:12px;align-items:center;">
         <span id="liveUpdated" style="font-size:0.82rem;color:#a1a1aa;">Henüz yenilenmedi</span>
         <button class="live-btn" id="liveRefresh" type="button">Yenile</button>
       </div>
@@ -669,7 +694,7 @@
       </h1>
 
       <div class="hero-avatar">
-        <img src="assets/hero-portre.png" alt="Rıdvan KENGER" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+        <img src="assets/assetshero-portre.png" alt="Rıdvan KENGER" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
         <span class="avatar-fallback" style="display:none;">RK</span>
       </div>
     </div>
@@ -678,239 +703,4 @@
 
     <div id="ben-kimim" class="about-wrap">
       <div class="splash-stage">
-        <svg class="splash-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M90 110C45 75 110 35 160 75C210 25 295 45 280 110C345 100 370 175 315 210C360 265 300 335 245 305C220 365 135 360 125 295C60 315 30 245 80 205C35 170 55 125 90 110Z" fill="#368a96"/>
-          <path d="M180 65C235 25 320 65 295 130C345 145 340 230 280 245C295 305 225 335 190 285C150 325 95 270 120 220C80 180 125 95 180 65Z" fill="#c2255c"/>
-          <circle cx="62" cy="78" r="10" fill="#368a96"/>
-          <circle cx="342" cy="96" r="12" fill="#c2255c"/>
-          <circle cx="330" cy="308" r="9" fill="#141414"/>
-          <circle cx="85" cy="328" r="11" fill="#141414"/>
-        </svg>
-
-        <div class="about-photo">
-          <img src="assets/bobblehead.png" alt="Rıdvan KENGER Figür" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
-          <span class="avatar-fallback" style="display:none;">RK</span>
-        </div>
-      </div>
-
-      <div class="about-text">
-        <h2 class="about-title"><span class="hl-magenta">Ben Kimim? 🤷‍♂️</span></h2>
-        <p>
-          1990 yılında <strong>Erzurum</strong>'da doğdum, 1995 yılında Kütahya'nın <strong>Tavşanlı</strong> ilçesine taşınıp 17 yıl boyunca eğitim-öğretim hayatımı burada tamamladım.
-        </p>
-        <p>
-          Kariyerime İstanbul'da <span class="teal-link">Erlab Software</span> şirketinde Yazılım Test Elemanı olarak başladım. Şu anda <span class="teal-link">Turkcell Global Bilgi</span> bünyesinde Uygulama Operasyonları Uzmanı olarak devam ediyorum.
-        </p>
-        <p>
-          Teknik altyapımı işletme ve MBA perspektifiyle birleştirerek canlı sistemlerde SLA odaklı çözümler, RPA süreç otomasyonları ve boş zamanlarımda bağımsız mobil oyun prototipleri geliştiriyorum.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- BÖLÜM 3: KARİYER (PETROL YEŞİLİ / TEAL) -->
-  <section id="kariyer" class="sec-teal">
-    <div class="overlap-header">
-      <div class="pattern-box-orange" aria-hidden="true"></div>
-      <h2 class="overlap-title-right">
-        <span class="hl-magenta">Canlı sistemleri ayakta tutuyor ⚙️, tekrarlayan işleri robotlara 🤖 devrediyorum.</span>
-      </h2>
-    </div>
-
-    <p class="teal-sub">
-      Test odasından kurumsal uygulama operasyonlarına uzanan kariyer adımlarım.
-    </p>
-
-    <div class="career-row">
-      <article class="career-item">
-        <div class="career-visual">
-          <span class="geo-circle-orange"></span>
-          <span class="geo-circle-magenta"></span>
-          <div class="geo-card-inner">
-            <strong>Turkcell Global Bilgi</strong>
-            <span>2024 – Günümüz</span>
-          </div>
-        </div>
-        <h3>Uygulama Operasyonları Uzmanı</h3>
-        <p>Kurumsal uygulamalarda L1.5 destek, finans kapanış haftalarında hızlı çözüm, problem takibi ve RPA dokümantasyonu.</p>
-      </article>
-
-      <article class="career-item">
-        <div class="career-visual">
-          <span class="geo-circle-magenta" style="left:16%;right:auto;top:14px;"></span>
-          <span class="geo-circle-orange" style="right:16%;left:auto;bottom:10px;top:auto;"></span>
-          <div class="geo-card-inner">
-            <strong>Turkcell Global Bilgi</strong>
-            <span>2015 – 2024</span>
-          </div>
-        </div>
-        <h3>Sistem Uzmanı</h3>
-        <p>5.000+ bayi ve kurumsal kullanıcıya SLA odaklı destek; RPA otomasyonu, Splunk/SolarWinds log analitiği ve ağ yönetimi.</p>
-      </article>
-
-      <article class="career-item">
-        <div class="career-visual">
-          <span class="geo-circle-orange"></span>
-          <span class="geo-circle-magenta"></span>
-          <div class="geo-card-inner">
-            <strong>Erlab Software</strong>
-            <span>2012 – 2014</span>
-          </div>
-        </div>
-        <h3>Yazılım Test Elemanı</h3>
-        <p>Canlı öncesi test senaryoları, hata geri bildirimi, müşteri eğitimleri ve teslim sonrası teknik destek.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- BÖLÜM 4: EĞİTİM (FUŞYA / MAGENTA) -->
-  <section id="egitim" class="sec-magenta">
-    <div class="overlap-header">
-      <div class="pattern-box-teal" aria-hidden="true"></div>
-      <h2 class="overlap-title-left">
-        <span class="hl-orange">Teknik temeli 🎓 işletme ve MBA perspektifiyle birleştirdim.</span>
-      </h2>
-    </div>
-
-    <div class="edu-grid">
-      <article class="edu-card">
-        <div class="edu-top">
-          <span class="edu-year">2012</span>
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11.5V16c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-4.5"/></svg>
-        </div>
-        <h3>Dumlupınar Üniversitesi</h3>
-        <p>Bilgisayar Teknolojileri ve Programlama (Ön Lisans)</p>
-      </article>
-
-      <article class="edu-card">
-        <div class="edu-top">
-          <span class="edu-year">2020</span>
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11.5V16c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-4.5"/></svg>
-        </div>
-        <h3>Anadolu Üniversitesi</h3>
-        <p>İşletme (Lisans)</p>
-      </article>
-
-      <article class="edu-card">
-        <div class="edu-top">
-          <span class="edu-year">2024</span>
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11.5V16c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-4.5"/></svg>
-        </div>
-        <h3>İstanbul Üniversitesi</h3>
-        <p>İşletme Yöneticiliği — MBA (Yüksek Lisans)</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- BÖLÜM 5: ÜRÜNLERİM & FOOTER (TURUNCU) -->
-  <section id="urunler" class="sec-products">
-    <h2 class="products-title">Ürünlerim &amp; Projelerim</h2>
-
-    <div class="carousel-grid" id="productGrid">
-      <article class="memphis-card">
-        <div class="memphis-inner">
-          <h3>Yörünge Kilidi</h3>
-          <span>Google Play • Yakında gelecek</span>
-        </div>
-      </article>
-
-      <article class="memphis-card">
-        <div class="memphis-inner">
-          <h3>Yörünge Kilidi (iOS)</h3>
-          <span>App Store • Yakında gelecek</span>
-        </div>
-      </article>
-
-      <article class="memphis-card">
-        <div class="memphis-inner">
-          <h3>QR İndirme Alanı</h3>
-          <span>Mobil Yayın • Yakında gelecek</span>
-        </div>
-      </article>
-    </div>
-
-    <div class="carousel-arrows">
-      <button class="arrow-btn" id="prevBtn" type="button" aria-label="Önceki">←</button>
-      <button class="arrow-btn" id="nextBtn" type="button" aria-label="Sonraki">→</button>
-    </div>
-
-    <footer id="iletisim" class="footer">
-      <div class="footer-icons">
-        <a href="https://instagram.com/ridvankenger" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-        </a>
-        <a href="https://x.com/ridvankenger" target="_blank" rel="noopener noreferrer" aria-label="X">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.11l11.97 15.64z"/></svg>
-        </a>
-        <a href="mailto:rdvankenger@gmail.com" aria-label="E-posta">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/r%C4%B1dvankenger/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 8.5H3.56V19.5h3.38V8.5zM5.25 3.5a1.97 1.97 0 100 3.94 1.97 1.97 0 000-3.94zM20.44 13.02c0-2.86-1.53-4.19-3.57-4.19-1.64 0-2.38.9-2.79 1.54V8.5h-3.38c.04.95 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.27-.66.87-1.35 1.89-1.35 1.33 0 1.86 1.01 1.86 2.5v5.88h3.38v-6.86z"/></svg>
-        </a>
-      </div>
-      <div class="made-with">Made with ❤️</div>
-      <div class="footer-name">Rıdvan KENGER</div>
-    </footer>
-  </section>
-
-  <script>
-    const NEWS_ENDPOINT = "";
-    const liveToggle = document.getElementById("liveToggle");
-    const liveDrawer = document.getElementById("liveDrawer");
-    const liveRefresh = document.getElementById("liveRefresh");
-    const liveUpdated = document.getElementById("liveUpdated");
-    const weatherText = document.getElementById("weatherText");
-    const fxText = document.getElementById("fxText");
-    const newsList = document.getElementById("newsList");
-    let liveLoaded = false;
-
-    async function loadLivePanel() {
-      try {
-        const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=40.889&longitude=29.191&current=temperature_2m,wind_speed_10m&timezone=Europe%2FIstanbul");
-        const d = await r.json();
-        weatherText.textContent = `${d.current.temperature_2m.toFixed(1)} °C • Rüzgâr ${d.current.wind_speed_10m} km/s`;
-      } catch {
-        weatherText.textContent = "Hava durumu şu an çekilemedi.";
-      }
-      try {
-        const [u, e] = await Promise.all([
-          fetch("https://api.frankfurter.app/latest?from=USD&to=TRY").then((r) => r.json()),
-          fetch("https://api.frankfurter.app/latest?from=EUR&to=TRY").then((r) => r.json())
-        ]);
-        fxText.textContent = `USD/TRY: ${u.rates.TRY.toFixed(2)} • EUR/TRY: ${e.rates.TRY.toFixed(2)}`;
-      } catch {
-        fxText.textContent = "Döviz kuru şu an çekilemedi.";
-      }
-      if (NEWS_ENDPOINT) {
-        try {
-          const r = await fetch(NEWS_ENDPOINT);
-          const d = await r.json();
-          const items = Array.isArray(d?.items) ? d.items.slice(0, 3) : [];
-          if (items.length) {
-            newsList.innerHTML = items.map((it) => `<li><a href="${it.url || "#top"}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">${it.title}</a></li>`).join("");
-          }
-        } catch {
-          newsList.innerHTML = "<li>Haber akışı şu an okunamadı.</li>";
-        }
-      }
-      liveUpdated.textContent = `Güncellendi: ${new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })}`;
-      liveLoaded = true;
-    }
-
-    liveToggle.addEventListener("click", () => {
-      const open = liveDrawer.classList.toggle("open");
-      if (open && !liveLoaded) loadLivePanel();
-    });
-    liveRefresh.addEventListener("click", loadLivePanel);
-
-    const grid = document.getElementById("productGrid");
-    document.getElementById("nextBtn").addEventListener("click", () => {
-      if (grid.firstElementChild) grid.appendChild(grid.firstElementChild);
-    });
-    document.getElementById("prevBtn").addEventListener("click", () => {
-      if (grid.lastElementChild) grid.prepend(grid.lastElementChild);
-    });
-  </script>
-</body>
-</html>
+        <svg class="splash-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true
