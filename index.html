@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,6 +14,40 @@
       --magenta: #c2255c;
       --white: #ffffff;
       --ink: #141414;
+
+      /* Tema değişkenleri (Aydınlık / Varsayılan) */
+      --bg-hero: var(--orange);
+      --bg-teal: var(--teal);
+      --bg-magenta: var(--magenta);
+      --bg-products: var(--orange);
+      --brush-color: #141414;
+      --teal-link-color: #165e68;
+      --career-role-color: #0e2c31;
+      --card-surface: #ffffff;
+      --card-ink: #141414;
+      --card-border: transparent;
+      --memphis-bg: var(--orange);
+      --memphis-border: #ffffff;
+      --arrow-bg: rgba(255, 255, 255, 0.88);
+      --arrow-ink: #141414;
+    }
+
+    /* Karanlık Mod (Koyu Lacivert & Antrasit) */
+    html[data-theme="dark"] {
+      --bg-hero: #0f172a;
+      --bg-teal: #111827;
+      --bg-magenta: #181825;
+      --bg-products: #0f172a;
+      --brush-color: #eb9e2d;
+      --teal-link-color: #5eead4;
+      --career-role-color: #f8fafc;
+      --card-surface: #1e293b;
+      --card-ink: #f8fafc;
+      --card-border: rgba(255, 255, 255, 0.14);
+      --memphis-bg: #1e293b;
+      --memphis-border: rgba(255, 255, 255, 0.25);
+      --arrow-bg: rgba(255, 255, 255, 0.16);
+      --arrow-ink: #ffffff;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,10 +58,15 @@
 
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--orange);
+      background: var(--bg-hero);
       color: var(--white);
       line-height: 1.65;
       overflow-x: hidden;
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    section {
+      transition: background-color 0.28s ease;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -53,7 +92,7 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 25px;
+      gap: 20px;
     }
 
     .nav-link {
@@ -70,10 +109,47 @@
       border-bottom-color: var(--white);
     }
 
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .live-btn,
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      color: var(--white);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .live-btn:hover,
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .ctrl-btn.icon-only {
+      width: 38px;
+      height: 36px;
+      padding: 0;
+      font-size: 0.95rem;
+    }
+
     .nav-icons {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
+      margin-left: 4px;
     }
 
     .nav-icons a {
@@ -86,21 +162,7 @@
     }
 
     .nav-icons a:hover { transform: translateY(-2px); opacity: 1; }
-    .nav-icons svg { width: 22px; height: 22px; }
-
-    .live-btn {
-      background: rgba(255, 255, 255, 0.18);
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
-      color: var(--white);
-      border-radius: 999px;
-      padding: 6px 16px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .live-btn:hover { background: rgba(255, 255, 255, 0.3); }
+    .nav-icons svg { width: 21px; height: 21px; }
 
     /* CANLI BİLGİ PANELİ */
     .live-drawer {
@@ -148,9 +210,9 @@
     .live-box p, .live-box li { font-size: 0.88rem; color: #e4e4e7; }
     .live-box ul { padding-left: 20px; display: flex; flex-direction: column; gap: 5px; }
 
-    /* BÖLÜM 1: HERO (TURUNCU) */
+    /* BÖLÜM 1: HERO */
     .sec-orange {
-      background: var(--orange);
+      background: var(--bg-hero);
       color: var(--white);
     }
 
@@ -188,6 +250,11 @@
       pointer-events: none;
     }
 
+    .brush-line path {
+      stroke: var(--brush-color);
+      transition: stroke 0.28s ease;
+    }
+
     .hero-avatar {
       width: 350px;
       max-width: 85vw;
@@ -213,7 +280,7 @@
       max-width: 1300px;
       margin: 0 auto;
       height: 1px;
-      background: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.28);
     }
 
     /* BÖLÜM 2: BEN KİMİM? */
@@ -295,14 +362,14 @@
     }
 
     .teal-link {
-      color: #165e68;
+      color: var(--teal-link-color);
       font-weight: 700;
-      border-bottom: 2.5px solid #165e68;
+      border-bottom: 2.5px solid var(--teal-link-color);
     }
 
-    /* BÖLÜM 3: KARİYER (PETROL YEŞİLİ / TEAL) */
+    /* BÖLÜM 3: KARİYER */
     .sec-teal {
-      background: var(--teal);
+      background: var(--bg-teal);
       color: var(--white);
       padding: 120px 30px 130px;
     }
@@ -327,6 +394,11 @@
       background-image: radial-gradient(rgba(255, 255, 255, 0.22) 2.5px, transparent 2.5px);
       background-size: 28px 28px;
       z-index: 0;
+    }
+
+    html[data-theme="dark"] .pattern-box-orange,
+    html[data-theme="dark"] .pattern-box-teal {
+      opacity: 0.78;
     }
 
     .overlap-title-right {
@@ -390,33 +462,36 @@
     .geo-card-inner {
       position: relative;
       z-index: 2;
-      background: var(--white);
-      color: var(--ink);
+      background: var(--card-surface);
+      color: var(--card-ink);
+      border: 1.5px solid var(--card-border);
       padding: 20px 25px;
       border-radius: 15px;
       width: 84%;
       text-align: center;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      transition: background-color 0.28s ease, color 0.28s ease;
     }
 
     .geo-card-inner strong { display: block; font-size: 1rem; font-weight: 800; }
     .geo-card-inner span { font-size: 0.82rem; color: var(--magenta); font-weight: 700; }
+    html[data-theme="dark"] .geo-card-inner span { color: #fb923c; }
 
     .career-item h3 {
       font-size: 1.05rem;
       font-weight: 700;
-      color: #0e2c31;
+      color: var(--career-role-color);
       margin-bottom: 8px;
     }
 
     .career-item p {
       font-size: 0.94rem;
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.9);
     }
 
-    /* BÖLÜM 4: EĞİTİM (FUŞYA / MAGENTA) */
+    /* BÖLÜM 4: EĞİTİM */
     .sec-magenta {
-      background: var(--magenta);
+      background: var(--bg-magenta);
       color: var(--white);
       padding: 120px 30px 130px;
     }
@@ -466,6 +541,11 @@
       gap: 13px;
     }
 
+    html[data-theme="dark"] .edu-card {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
     .edu-top {
       display: flex;
       align-items: center;
@@ -484,9 +564,9 @@
     .edu-card h3 { font-size: 1.2rem; font-weight: 700; }
     .edu-card p { font-size: 0.95rem; color: rgba(255, 255, 255, 0.88); }
 
-    /* BÖLÜM 5: ÜRÜNLERİM & FOOTER (TURUNCU) */
+    /* BÖLÜM 5: ÜRÜNLERİM & FOOTER */
     .sec-products {
-      background: var(--orange);
+      background: var(--bg-products);
       color: var(--white);
       padding: 120px 30px 80px;
       text-align: center;
@@ -509,8 +589,8 @@
     .memphis-card {
       position: relative;
       height: 262px;
-      border: 3px solid var(--white);
-      background: var(--orange);
+      border: 3px solid var(--memphis-border);
+      background: var(--memphis-bg);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -543,15 +623,18 @@
     .memphis-inner {
       position: relative;
       z-index: 2;
-      background: var(--white);
-      color: var(--ink);
+      background: var(--card-surface);
+      color: var(--card-ink);
+      border: 1.5px solid var(--card-border);
       width: 82%;
       padding: 22px 18px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+      transition: background-color 0.28s ease, color 0.28s ease;
     }
 
     .memphis-inner h3 { font-size: 1rem; font-weight: 800; margin-bottom: 5px; }
     .memphis-inner span { font-size: 0.8rem; font-weight: 600; color: var(--magenta); display: block; }
+    html[data-theme="dark"] .memphis-inner span { color: #fb923c; }
 
     .carousel-arrows {
       display: flex;
@@ -565,14 +648,14 @@
       height: 44px;
       border: none;
       border-radius: 5px;
-      background: rgba(255, 255, 255, 0.88);
-      color: var(--ink);
+      background: var(--arrow-bg);
+      color: var(--arrow-ink);
       font-size: 1rem;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .arrow-btn:hover { background: var(--white); }
+    .arrow-btn:hover { opacity: 0.9; }
 
     /* FOOTER */
     .footer {
@@ -604,7 +687,7 @@
     @media (max-width: 960px) {
       html { font-size: 110%; }
       .topbar { padding: 20px 22px; }
-      .nav-link { display: none; }
+      .nav-link, .nav-icons { display: none; }
       .about-wrap, .career-row, .edu-grid, .carousel-grid, .live-grid {
         grid-template-columns: 1fr;
       }
@@ -619,12 +702,18 @@
   <header class="topbar">
     <a href="#top" class="brand">Rıdvan</a>
     <div class="nav-right">
-      <a href="#top" class="nav-link active">Ana Sayfa</a>
-      <a href="#ben-kimim" class="nav-link">Ben Kimim?</a>
-      <a href="#kariyer" class="nav-link">Kariyer</a>
-      <a href="#egitim" class="nav-link">Eğitim</a>
-      <a href="#urunler" class="nav-link">Ürünlerim</a>
-      <button class="live-btn" id="liveToggle" type="button">Canlı Panel</button>
+      <a href="#top" class="nav-link active" data-i18n="navHome">Ana Sayfa</a>
+      <a href="#ben-kimim" class="nav-link" data-i18n="navAbout">Ben Kimim?</a>
+      <a href="#kariyer" class="nav-link" data-i18n="navCareer">Kariyer</a>
+      <a href="#egitim" class="nav-link" data-i18n="navEdu">Eğitim</a>
+      <a href="#urunler" class="nav-link" data-i18n="navProducts">Ürünlerim</a>
+
+      <div class="nav-controls">
+        <button class="live-btn" id="liveToggle" type="button" data-i18n="liveBtn">Canlı Panel</button>
+        <button class="ctrl-btn" id="langToggle" type="button" aria-label="Dil Değiştir">EN</button>
+        <button class="ctrl-btn icon-only" id="themeToggle" type="button" aria-label="Tema Değiştir" title="Karanlık / Aydınlık Mod">🌙</button>
+      </div>
+
       <div class="nav-icons">
         <a href="https://instagram.com/ridvankenger" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
@@ -645,29 +734,38 @@
   <!-- AÇILIR CANLI BİLGİ PANELİ -->
   <div class="live-drawer" id="liveDrawer">
     <div class="live-top">
-      <strong>Kartal / İstanbul Canlı Bilgi Paneli</strong>
+      <strong data-i18n="liveTitle">Kartal / İstanbul Canlı Bilgi Paneli</strong>
       <div style="display:flex;gap:12px;align-items:center;">
-        <span id="liveUpdated" style="font-size:0.82rem;color:#a1a1aa;">Henüz yenilenmedi</span>
-        <button class="live-btn" id="liveRefresh" type="button">Yenile</button>
+        <span id="liveUpdated" style="font-size:0.82rem;color:#a1a1aa;" data-i18n="liveNotUpdated">Henüz yenilenmedi</span>
+        <button class="live-btn" id="liveRefresh" type="button" data-i18n="liveRefresh">Yenile</button>
       </div>
     </div>
     <div class="live-grid">
-      <div class="live-box"><h4>Hava Durumu</h4><p id="weatherText">Yükleniyor...</p></div>
-      <div class="live-box"><h4>Döviz Kuru</h4><p id="fxText">Yükleniyor...</p></div>
-      <div class="live-box"><h4>Son Dakika (3)</h4><ul id="newsList"><li>JSON/proxy kaynağı bağlandığında 3 başlık görünür.</li></ul></div>
+      <div class="live-box">
+        <h4 data-i18n="liveWeatherTitle">Hava Durumu</h4>
+        <p id="weatherText" data-i18n="liveLoading">Yükleniyor...</p>
+      </div>
+      <div class="live-box">
+        <h4 data-i18n="liveFxTitle">Döviz Kuru</h4>
+        <p id="fxText" data-i18n="liveLoading">Yükleniyor...</p>
+      </div>
+      <div class="live-box">
+        <h4 data-i18n="liveNewsTitle">Son Dakika (3)</h4>
+        <ul id="newsList"><li data-i18n="liveNewsPlaceholder">JSON/proxy kaynağı bağlandığında 3 başlık görünür.</li></ul>
+      </div>
     </div>
   </div>
 
-  <!-- BÖLÜM 1 & 2: TURUNCU HERO + BEN KİMİM -->
+  <!-- BÖLÜM 1 & 2: HERO + BEN KİMİM -->
   <section id="top" class="sec-orange">
     <div class="hero">
       <h1 class="hero-title">
-        Selam! 👋 Ben
+        <span data-i18n="heroGreeting">Selam! 👋 Ben</span>
         <span class="underline-wrap">
           Rıdvan
           <svg class="brush-line" viewBox="0 0 220 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M4 11C55 6 155 5 216 10" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/>
-            <path d="M24 17C80 14 145 14 190 16" stroke="#141414" stroke-width="3" stroke-linecap="round"/>
+            <path d="M4 11C55 6 155 5 216 10" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M24 17C80 14 145 14 190 16" stroke-width="3" stroke-linecap="round"/>
           </svg>
         </span>
       </h1>
@@ -698,30 +796,30 @@
       </div>
 
       <div class="about-text">
-        <h2 class="about-title"><span class="hl-magenta">Ben Kimim? 🤷‍♂️</span></h2>
-        <p>
+        <h2 class="about-title"><span class="hl-magenta" data-i18n="aboutTitle">Ben Kimim? 🤷‍♂️</span></h2>
+        <p data-i18n-html="aboutP1">
           1990 yılında <strong>Erzurum</strong>'da doğdum, 1995 yılında Kütahya'nın <strong>Tavşanlı</strong> ilçesine taşınıp 17 yıl boyunca eğitim-öğretim hayatımı burada tamamladım.
         </p>
-        <p>
+        <p data-i18n-html="aboutP2">
           Kariyerime İstanbul'da <span class="teal-link">Erlab Software</span> şirketinde Yazılım Test Elemanı olarak başladım. Şu anda <span class="teal-link">Turkcell Global Bilgi</span> bünyesinde Uygulama Operasyonları Uzmanı olarak devam ediyorum.
         </p>
-        <p>
+        <p data-i18n="aboutP3">
           Teknik altyapımı işletme ve MBA perspektifiyle birleştirerek canlı sistemlerde SLA odaklı çözümler, RPA süreç otomasyonları ve boş zamanlarımda bağımsız mobil oyun prototipleri geliştiriyorum.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- BÖLÜM 3: KARİYER (PETROL YEŞİLİ / TEAL) -->
+  <!-- BÖLÜM 3: KARİYER -->
   <section id="kariyer" class="sec-teal">
     <div class="overlap-header">
       <div class="pattern-box-orange" aria-hidden="true"></div>
       <h2 class="overlap-title-right">
-        <span class="hl-magenta">Canlı sistemleri ayakta tutuyor ⚙️, tekrarlayan işleri robotlara 🤖 devrediyorum.</span>
+        <span class="hl-magenta" data-i18n="careerHeading">Canlı sistemleri ayakta tutuyor ⚙️, tekrarlayan işleri robotlara 🤖 devrediyorum.</span>
       </h2>
     </div>
 
-    <p class="teal-sub">
+    <p class="teal-sub" data-i18n="careerSub">
       Test odasından kurumsal uygulama operasyonlarına uzanan kariyer adımlarım.
     </p>
 
@@ -732,11 +830,11 @@
           <span class="geo-circle-magenta"></span>
           <div class="geo-card-inner">
             <strong>Turkcell Global Bilgi</strong>
-            <span>2024 – Günümüz</span>
+            <span data-i18n="careerDate1">2024 – Günümüz</span>
           </div>
         </div>
-        <h3>Uygulama Operasyonları Uzmanı</h3>
-        <p>Kurumsal uygulamalarda L1.5 destek, finans kapanış haftalarında hızlı çözüm, problem takibi ve RPA dokümantasyonu.</p>
+        <h3 data-i18n="careerRole1">Uygulama Operasyonları Uzmanı</h3>
+        <p data-i18n="careerDesc1">Kurumsal uygulamalarda L1.5 destek, finans kapanış haftalarında hızlı çözüm, problem takibi ve RPA dokümantasyonu.</p>
       </article>
 
       <article class="career-item">
@@ -748,8 +846,8 @@
             <span>2015 – 2024</span>
           </div>
         </div>
-        <h3>Sistem Uzmanı</h3>
-        <p>5.000+ bayi ve kurumsal kullanıcıya SLA odaklı destek; RPA otomasyonu, Splunk/SolarWinds log analitiği ve ağ yönetimi.</p>
+        <h3 data-i18n="careerRole2">Sistem Uzmanı</h3>
+        <p data-i18n="careerDesc2">5.000+ bayi ve kurumsal kullanıcıya SLA odaklı destek; RPA otomasyonu, Splunk/SolarWinds log analitiği ve ağ yönetimi.</p>
       </article>
 
       <article class="career-item">
@@ -761,18 +859,18 @@
             <span>2012 – 2014</span>
           </div>
         </div>
-        <h3>Yazılım Test Elemanı</h3>
-        <p>Canlı öncesi test senaryoları, hata geri bildirimi, müşteri eğitimleri ve teslim sonrası teknik destek.</p>
+        <h3 data-i18n="careerRole3">Yazılım Test Elemanı</h3>
+        <p data-i18n="careerDesc3">Canlı öncesi test senaryoları, hata geri bildirimi, müşteri eğitimleri ve teslim sonrası teknik destek.</p>
       </article>
     </div>
   </section>
 
-  <!-- BÖLÜM 4: EĞİTİM (FUŞYA / MAGENTA) -->
+  <!-- BÖLÜM 4: EĞİTİM -->
   <section id="egitim" class="sec-magenta">
     <div class="overlap-header">
       <div class="pattern-box-teal" aria-hidden="true"></div>
       <h2 class="overlap-title-left">
-        <span class="hl-orange">Teknik temeli 🎓 işletme ve MBA perspektifiyle birleştirdim.</span>
+        <span class="hl-orange" data-i18n="eduHeading">Teknik temeli 🎓 işletme ve MBA perspektifiyle birleştirdim.</span>
       </h2>
     </div>
 
@@ -782,8 +880,8 @@
           <span class="edu-year">2012</span>
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11.5V16c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-4.5"/></svg>
         </div>
-        <h3>Dumlupınar Üniversitesi</h3>
-        <p>Bilgisayar Teknolojileri ve Programlama (Ön Lisans)</p>
+        <h3 data-i18n="eduUni1">Dumlupınar Üniversitesi</h3>
+        <p data-i18n="eduDeg1">Bilgisayar Teknolojileri ve Programlama (Ön Lisans)</p>
       </article>
 
       <article class="edu-card">
@@ -791,8 +889,8 @@
           <span class="edu-year">2020</span>
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11.5V16c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-4.5"/></svg>
         </div>
-        <h3>Anadolu Üniversitesi</h3>
-        <p>İşletme (Lisans)</p>
+        <h3 data-i18n="eduUni2">Anadolu Üniversitesi</h3>
+        <p data-i18n="eduDeg2">İşletme (Lisans)</p>
       </article>
 
       <article class="edu-card">
@@ -800,35 +898,35 @@
           <span class="edu-year">2024</span>
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11.5V16c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-4.5"/></svg>
         </div>
-        <h3>İstanbul Üniversitesi</h3>
-        <p>İşletme Yöneticiliği — MBA (Yüksek Lisans)</p>
+        <h3 data-i18n="eduUni3">İstanbul Üniversitesi</h3>
+        <p data-i18n="eduDeg3">İşletme Yöneticiliği — MBA (Yüksek Lisans)</p>
       </article>
     </div>
   </section>
 
-  <!-- BÖLÜM 5: ÜRÜNLERİM & FOOTER (TURUNCU) -->
+  <!-- BÖLÜM 5: ÜRÜNLERİM & FOOTER -->
   <section id="urunler" class="sec-products">
-    <h2 class="products-title">Ürünlerim &amp; Projelerim</h2>
+    <h2 class="products-title" data-i18n="productsTitle">Ürünlerim &amp; Projelerim</h2>
 
     <div class="carousel-grid" id="productGrid">
       <article class="memphis-card">
         <div class="memphis-inner">
-          <h3>Yörünge Kilidi</h3>
-          <span>Google Play • Yakında gelecek</span>
+          <h3 data-i18n="prodTitle1">Yörünge Kilidi</h3>
+          <span data-i18n="prodSub1">Google Play • Yakında gelecek</span>
         </div>
       </article>
 
       <article class="memphis-card">
         <div class="memphis-inner">
-          <h3>Yörünge Kilidi (iOS)</h3>
-          <span>App Store • Yakında gelecek</span>
+          <h3 data-i18n="prodTitle2">Yörünge Kilidi (iOS)</h3>
+          <span data-i18n="prodSub2">App Store • Yakında gelecek</span>
         </div>
       </article>
 
       <article class="memphis-card">
         <div class="memphis-inner">
-          <h3>QR İndirme Alanı</h3>
-          <span>Mobil Yayın • Yakında gelecek</span>
+          <h3 data-i18n="prodTitle3">QR İndirme Alanı</h3>
+          <span data-i18n="prodSub3">Mobil Yayın • Yakında gelecek</span>
         </div>
       </article>
     </div>
@@ -859,6 +957,149 @@
   </section>
 
   <script>
+    const translations = {
+      tr: {
+        navHome: "Ana Sayfa",
+        navAbout: "Ben Kimim?",
+        navCareer: "Kariyer",
+        navEdu: "Eğitim",
+        navProducts: "Ürünlerim",
+        liveBtn: "Canlı Panel",
+        liveTitle: "Kartal / İstanbul Canlı Bilgi Paneli",
+        liveNotUpdated: "Henüz yenilenmedi",
+        liveUpdatedPrefix: "Güncellendi:",
+        liveRefresh: "Yenile",
+        liveWeatherTitle: "Hava Durumu",
+        liveFxTitle: "Döviz Kuru",
+        liveNewsTitle: "Son Dakika (3)",
+        liveLoading: "Yükleniyor...",
+        liveWind: "Rüzgâr",
+        liveWindUnit: "km/s",
+        liveWeatherErr: "Hava durumu şu an çekilemedi.",
+        liveFxErr: "Döviz kuru şu an çekilemedi.",
+        liveNewsErr: "Haber akışı şu an okunamadı.",
+        liveNewsPlaceholder: "JSON/proxy kaynağı bağlandığında 3 başlık görünür.",
+        heroGreeting: "Selam! 👋 Ben",
+        aboutTitle: "Ben Kimim? 🤷‍♂️",
+        aboutP1: "1990 yılında <strong>Erzurum</strong>'da doğdum, 1995 yılında Kütahya'nın <strong>Tavşanlı</strong> ilçesine taşınıp 17 yıl boyunca eğitim-öğretim hayatımı burada tamamladım.",
+        aboutP2: "Kariyerime İstanbul'da <span class=\"teal-link\">Erlab Software</span> şirketinde Yazılım Test Elemanı olarak başladım. Şu anda <span class=\"teal-link\">Turkcell Global Bilgi</span> bünyesinde Uygulama Operasyonları Uzmanı olarak devam ediyorum.",
+        aboutP3: "Teknik altyapımı işletme ve MBA perspektifiyle birleştirerek canlı sistemlerde SLA odaklı çözümler, RPA süreç otomasyonları ve boş zamanlarımda bağımsız mobil oyun prototipleri geliştiriyorum.",
+        careerHeading: "Canlı sistemleri ayakta tutuyor ⚙️, tekrarlayan işleri robotlara 🤖 devrediyorum.",
+        careerSub: "Test odasından kurumsal uygulama operasyonlarına uzanan kariyer adımlarım.",
+        careerDate1: "2024 – Günümüz",
+        careerRole1: "Uygulama Operasyonları Uzmanı",
+        careerDesc1: "Kurumsal uygulamalarda L1.5 destek, finans kapanış haftalarında hızlı çözüm, problem takibi ve RPA dokümantasyonu.",
+        careerRole2: "Sistem Uzmanı",
+        careerDesc2: "5.000+ bayi ve kurumsal kullanıcıya SLA odaklı destek; RPA otomasyonu, Splunk/SolarWinds log analitiği ve ağ yönetimi.",
+        careerRole3: "Yazılım Test Elemanı",
+        careerDesc3: "Canlı öncesi test senaryoları, hata geri bildirimi, müşteri eğitimleri ve teslim sonrası teknik destek.",
+        eduHeading: "Teknik temeli 🎓 işletme ve MBA perspektifiyle birleştirdim.",
+        eduUni1: "Dumlupınar Üniversitesi",
+        eduDeg1: "Bilgisayar Teknolojileri ve Programlama (Ön Lisans)",
+        eduUni2: "Anadolu Üniversitesi",
+        eduDeg2: "İşletme (Lisans)",
+        eduUni3: "İstanbul Üniversitesi",
+        eduDeg3: "İşletme Yöneticiliği — MBA (Yüksek Lisans)",
+        productsTitle: "Ürünlerim & Projelerim",
+        prodTitle1: "Yörünge Kilidi",
+        prodSub1: "Google Play • Yakında gelecek",
+        prodTitle2: "Yörünge Kilidi (iOS)",
+        prodSub2: "App Store • Yakında gelecek",
+        prodTitle3: "QR İndirme Alanı",
+        prodSub3: "Mobil Yayın • Yakında gelecek"
+      },
+      en: {
+        navHome: "Home",
+        navAbout: "About Me",
+        navCareer: "Career",
+        navEdu: "Education",
+        navProducts: "Products",
+        liveBtn: "Live Panel",
+        liveTitle: "Kartal / Istanbul Live Info Panel",
+        liveNotUpdated: "Not updated yet",
+        liveUpdatedPrefix: "Updated:",
+        liveRefresh: "Refresh",
+        liveWeatherTitle: "Weather",
+        liveFxTitle: "Exchange Rates",
+        liveNewsTitle: "Breaking News (3)",
+        liveLoading: "Loading...",
+        liveWind: "Wind",
+        liveWindUnit: "km/h",
+        liveWeatherErr: "Unable to load weather right now.",
+        liveFxErr: "Unable to load exchange rates right now.",
+        liveNewsErr: "Unable to load news feed right now.",
+        liveNewsPlaceholder: "3 headlines will appear once a JSON/proxy feed is connected.",
+        heroGreeting: "Hi! 👋 I'm",
+        aboutTitle: "Who Am I? 🤷‍♂️",
+        aboutP1: "I was born in <strong>Erzurum</strong> in 1990. In 1995, I moved to <strong>Tavşanlı</strong>, Kütahya, where I spent 17 years completing my education.",
+        aboutP2: "I started my career in Istanbul as a Software Test Specialist at <span class=\"teal-link\">Erlab Software</span>. Currently, I work as an Application Operations Specialist at <span class=\"teal-link\">Turkcell Global Bilgi</span>.",
+        aboutP3: "Combining my technical background with business and MBA perspectives, I deliver SLA-driven solutions for live systems, build RPA process automations, and develop indie mobile game prototypes in my spare time.",
+        careerHeading: "Keeping live systems running ⚙️ and handing repetitive work over to bots 🤖.",
+        careerSub: "My career journey from software testing to enterprise application operations.",
+        careerDate1: "2024 – Present",
+        careerRole1: "Application Operations Specialist",
+        careerDesc1: "L1.5 support for enterprise applications, rapid resolution during financial closing weeks, problem tracking, and RPA documentation.",
+        careerRole2: "System Specialist",
+        careerDesc2: "SLA-driven support for 5,000+ dealers and enterprise users; RPA automation, Splunk/SolarWinds log analytics, and network management.",
+        careerRole3: "Software Test Specialist",
+        careerDesc3: "Pre-release test scenarios, bug reporting, customer training, and post-delivery technical support.",
+        eduHeading: "Blending a technical foundation 🎓 with business and MBA perspectives.",
+        eduUni1: "Dumlupınar University",
+        eduDeg1: "Computer Technology and Programming (Associate Degree)",
+        eduUni2: "Anadolu University",
+        eduDeg2: "Business Administration (Bachelor's Degree)",
+        eduUni3: "Istanbul University",
+        eduDeg3: "Business Administration — MBA (Master's Degree)",
+        productsTitle: "Products & Projects",
+        prodTitle1: "Orbit Lock",
+        prodSub1: "Google Play • Coming soon",
+        prodTitle2: "Orbit Lock (iOS)",
+        prodSub2: "App Store • Coming soon",
+        prodTitle3: "QR Download Hub",
+        prodSub3: "Mobile Release • Coming soon"
+      }
+    };
+
+    const langToggle = document.getElementById("langToggle");
+    const themeToggle = document.getElementById("themeToggle");
+    let currentLang = localStorage.getItem("rk_lang") || "tr";
+    let currentTheme = localStorage.getItem("rk_theme") || "light";
+
+    function applyTheme(theme) {
+      currentTheme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+      localStorage.setItem("rk_theme", theme);
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const dict = translations[lang] || translations.tr;
+      document.documentElement.lang = lang;
+      langToggle.textContent = lang === "tr" ? "EN" : "TR";
+      localStorage.setItem("rk_lang", lang);
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      if (liveLoaded) loadLivePanel();
+    }
+
+    langToggle.addEventListener("click", () => {
+      applyLanguage(currentLang === "tr" ? "en" : "tr");
+    });
+
+    themeToggle.addEventListener("click", () => {
+      applyTheme(currentTheme === "light" ? "dark" : "light");
+    });
+
+    /* CANLI BİLGİ PANELİ */
     const NEWS_ENDPOINT = "";
     const liveToggle = document.getElementById("liveToggle");
     const liveDrawer = document.getElementById("liveDrawer");
@@ -870,12 +1111,13 @@
     let liveLoaded = false;
 
     async function loadLivePanel() {
+      const t = translations[currentLang] || translations.tr;
       try {
         const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=40.889&longitude=29.191&current=temperature_2m,wind_speed_10m&timezone=Europe%2FIstanbul");
         const d = await r.json();
-        weatherText.textContent = `${d.current.temperature_2m.toFixed(1)} °C • Rüzgâr ${d.current.wind_speed_10m} km/s`;
+        weatherText.textContent = `${d.current.temperature_2m.toFixed(1)} °C • ${t.liveWind} ${d.current.wind_speed_10m} ${t.liveWindUnit}`;
       } catch {
-        weatherText.textContent = "Hava durumu şu an çekilemedi.";
+        weatherText.textContent = t.liveWeatherErr;
       }
       try {
         const [u, e] = await Promise.all([
@@ -884,7 +1126,7 @@
         ]);
         fxText.textContent = `USD/TRY: ${u.rates.TRY.toFixed(2)} • EUR/TRY: ${e.rates.TRY.toFixed(2)}`;
       } catch {
-        fxText.textContent = "Döviz kuru şu an çekilemedi.";
+        fxText.textContent = t.liveFxErr;
       }
       if (NEWS_ENDPOINT) {
         try {
@@ -895,10 +1137,11 @@
             newsList.innerHTML = items.map((it) => `<li><a href="${it.url || "#top"}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">${it.title}</a></li>`).join("");
           }
         } catch {
-          newsList.innerHTML = "<li>Haber akışı şu an okunamadı.</li>";
+          newsList.innerHTML = `<li>${t.liveNewsErr}</li>`;
         }
       }
-      liveUpdated.textContent = `Güncellendi: ${new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })}`;
+      const locale = currentLang === "en" ? "en-GB" : "tr-TR";
+      liveUpdated.textContent = `${t.liveUpdatedPrefix} ${new Date().toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" })}`;
       liveLoaded = true;
     }
 
@@ -908,6 +1151,7 @@
     });
     liveRefresh.addEventListener("click", loadLivePanel);
 
+    /* ÜRÜN KARUSELİ */
     const grid = document.getElementById("productGrid");
     document.getElementById("nextBtn").addEventListener("click", () => {
       if (grid.firstElementChild) grid.appendChild(grid.firstElementChild);
@@ -915,6 +1159,10 @@
     document.getElementById("prevBtn").addEventListener("click", () => {
       if (grid.lastElementChild) grid.prepend(grid.lastElementChild);
     });
+
+    /* KAYITLI TERCIHLERI UYGULA */
+    applyTheme(currentTheme);
+    applyLanguage(currentLang);
   </script>
 </body>
 </html>
