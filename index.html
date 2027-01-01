@@ -6,16 +6,16 @@
   <title>Rıdvan KENGER</title>
   <style>
     :root {
-      --paper: #fff7ed;
-      --ink: #1c1917;
-      --muted: #57534e;
-      --band-hero: #ffedd5;
-      --band-work: #fed7aa;
-      --band-edu: #fef3c7;
-      --band-contact: #1c1917;
-      --accent: #c2410c;
+      --paper: #fbfaf6;
+      --ink: #16181d;
+      --muted: #4b5262;
+      --band-hero: #fff3d6;
+      --band-work: #e8f1ff;
+      --band-edu: #eefaf2;
+      --band-contact: #16181d;
+      --accent: #1d4ed8;
       --card: #ffffff;
-      --line: rgba(28, 25, 23, 0.16);
+      --line: rgba(22, 24, 29, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,7 +34,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 247, 237, 0.95);
+      background: rgba(251, 250, 246, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 2px solid var(--ink);
     }
@@ -79,7 +79,7 @@
 
     .pulse-btn, .menu-btn {
       border: 2px solid var(--ink);
-      background: var(--band-work);
+      background: var(--band-hero);
       color: var(--ink);
       border-radius: 999px;
       padding: 6px 13px;
@@ -124,7 +124,7 @@
     .band-hero { background: var(--band-hero); }
     .band-work { background: var(--band-work); }
     .band-edu { background: var(--band-edu); }
-    .band-contact { background: var(--band-contact); color: #fff7ed; border-bottom: none; }
+    .band-contact { background: var(--band-contact); color: #f8fafc; border-bottom: none; }
 
     .hero-grid {
       display: grid;
@@ -547,7 +547,7 @@
 
       const newsReq = (async () => {
         if (!NEWS_ENDPOINT) {
-          newsList.innerHTML = "<li>3 son dakika haberi için JSON/proxy kaynağı bağlanmayı bekliyor.</li>";
+          newsList.innerHTML = "<li>JSON/proxy adresi bağlandığında 3 başlık görünür.</li>";
           return;
         }
         try {
