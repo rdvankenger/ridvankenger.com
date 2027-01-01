@@ -1,703 +1,374 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rıdvan KENGER</title>
+  <title>Rıdvan KENGER — Dijital Profil, Otomasyon &amp; Ürünler</title>
+  <meta name="description" content="Rıdvan KENGER dijital profili: 10+ yıl BT sistem ve uygulama operasyonları deneyimi, otomasyon çalışmaları ve bağımsız ürünler." />
   <style>
     :root {
-      --paper: #fbfaf6;
-      --ink: #16181d;
-      --muted: #4b5262;
-      --band-hero: #fff3d6;
-      --band-work: #e8f1ff;
-      --band-edu: #eefaf2;
-      --band-contact: #16181d;
-      --accent: #1d4ed8;
-      --card: #ffffff;
-      --line: rgba(22, 24, 29, 0.14);
+      --bg: #0b111e;
+      --bg-elev: #111b2e;
+      --bg-card: #152238;
+      --text: #e6edf7;
+      --text-muted: #9fb0c9;
+      --border: rgba(159, 176, 201, 0.16);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --gold: #f5b942;
+      --shadow: 0 14px 36px rgba(2, 6, 15, 0.45);
+      --track-bg: rgba(8, 15, 30, 0.78);
+      --glider-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.34), rgba(14, 165, 233, 0.16));
+      --ripple-color: rgba(56, 189, 248, 0.65);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f3f6fb;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --text: #0f1c33;
+      --text-muted: #4b5d78;
+      --border: rgba(15, 28, 51, 0.12);
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --gold: #b45309;
+      --shadow: 0 10px 28px rgba(15, 28, 51, 0.08);
+      --track-bg: rgba(226, 234, 246, 0.9);
+      --glider-bg: linear-gradient(135deg, rgba(2, 132, 199, 0.24), rgba(56, 189, 248, 0.16));
+      --ripple-color: rgba(2, 132, 199, 0.52);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: var(--paper);
-      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.11), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(245, 185, 66, 0.06), transparent 36%),
+        var(--bg);
+      color: var(--text);
       line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     a { color: inherit; text-decoration: none; }
 
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(251, 250, 246, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 2px solid var(--ink);
+    .container {
+      width: min(1080px, 92vw);
+      margin: 0 auto;
     }
 
-    .topbar-inner {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 12px 22px;
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg-elev) 90%, #0b1d42 10%);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      min-height: 54px;
+      padding: 4px 0;
     }
 
     .brand {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 900;
-      font-size: 1.12rem;
+      perspective: 900px;
+      flex-shrink: 0;
+      margin-bottom: -28px;
+      z-index: 35;
     }
 
-    .brand img {
-      width: 36px;
-      height: 36px;
+    .coin-stage {
+      position: relative;
+      width: 112px;
+      height: 82px;
       border-radius: 999px;
-      object-fit: cover;
-      border: 2px solid var(--ink);
+      transform-style: preserve-3d;
+      display: grid;
+      place-items: center;
+      transition: transform 0.25s ease;
     }
 
-    .top-right {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .top-links {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      font-weight: 800;
-      font-size: 0.95rem;
-    }
-
-    .top-links a:hover { color: var(--accent); }
-
-    .pulse-btn, .menu-btn {
-      border: 2px solid var(--ink);
-      background: var(--band-hero);
-      color: var(--ink);
+    .coin-rim {
+      position: absolute;
+      inset: 0;
       border-radius: 999px;
-      padding: 6px 13px;
-      font-weight: 900;
-      font-size: 0.86rem;
+      transform-style: preserve-3d;
+      animation: coinSpin 7.5s linear infinite;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.28), 0 10px 24px rgba(0, 0, 0, 0.48);
+    }
+
+    .coin-rim::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      padding: 4px;
+      background: conic-gradient(
+        from 0deg,
+        var(--gold) 0deg 65deg,
+        rgba(56, 189, 248, 0.95) 65deg 155deg,
+        rgba(255, 255, 255, 0.85) 155deg 185deg,
+        var(--gold) 185deg 275deg,
+        rgba(2, 132, 199, 0.9) 275deg 360deg
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    .brand-logo-wrap {
+      position: relative;
+      z-index: 2;
+      width: 98px;
+      height: 68px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: radial-gradient(circle at 30% 25%, #1c3156 0%, #081120 78%);
+      border: 1.5px solid rgba(245, 185, 66, 0.55);
+      transform: translateZ(14px);
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-logo-fallback { font-size: 1.35rem; font-weight: 800; color: var(--gold); }
+
+    @keyframes coinSpin {
+      0% { transform: rotateY(0deg) rotateX(14deg); }
+      50% { transform: rotateY(180deg) rotateX(-14deg); }
+      100% { transform: rotateY(360deg) rotateX(14deg); }
+    }
+
+    .water-nav {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--track-bg);
+      border: 1px solid var(--border);
+      isolation: isolate;
+    }
+
+    .water-surface { position: absolute; inset: 0; border-radius: 999px; overflow: hidden; pointer-events: none; z-index: 0; }
+
+    .water-glider {
+      position: absolute;
+      top: 3px;
+      left: 0;
+      height: calc(100% - 6px);
+      width: 0;
+      border-radius: 999px;
+      background: var(--glider-bg);
+      border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      will-change: transform, width;
+    }
+
+    .water-nav a {
+      position: relative;
+      z-index: 2;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .water-nav a:hover, .water-nav a.active { color: var(--text); font-weight: 600; }
+
+    .water-ripple {
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.1);
+      border: 2px solid var(--ripple-color);
+      animation: waterRipple 0.9s cubic-bezier(0.12, 0.85, 0.28, 1) forwards;
+    }
+
+    @keyframes waterRipple {
+      0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.1); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(4.2); }
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .lang-pill, .theme-circle, .menu-toggle {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
       cursor: pointer;
     }
 
-    .menu-btn { display: none; border-radius: 8px; background: #fff; }
+    .lang-pill { border-radius: 8px; padding: 6px 10px; font-size: 0.8rem; font-weight: 600; }
+    .theme-circle, .menu-toggle { width: 34px; height: 34px; border-radius: 999px; display: inline-grid; place-items: center; }
+    .menu-toggle { display: none; font-size: 1rem; }
 
-    .drawer {
-      display: none;
+    .mobile-drawer {
+      display: flex;
       flex-direction: column;
-      padding: 10px 22px 16px;
-      border-top: 1px solid var(--line);
-      background: var(--paper);
+      gap: 6px;
+      padding: 10px 4vw 16px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elev);
     }
 
-    .drawer.open { display: flex; }
-    .drawer a { padding: 10px 0; font-weight: 800; border-bottom: 1px solid var(--line); }
+    .mobile-drawer[hidden] { display: none; }
+    .mobile-drawer a { padding: 10px 12px; border-radius: 10px; color: var(--text-muted); }
 
-    /* Açılır/Kapanır Canlı Bilgi Paneli */
     .live-drawer {
       display: none;
-      background: #fff;
-      border-bottom: 2px solid var(--ink);
-      padding: 16px 22px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elev);
+      padding: 16px 0 20px;
     }
 
     .live-drawer.open { display: block; }
-
-    .live-inner {
-      max-width: 1060px;
-      margin: 0 auto;
-    }
-
-    .live-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .live-head strong { font-size: 0.98rem; font-weight: 900; }
-    .live-meta { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
-
-    .live-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .live-box {
-      background: var(--paper);
-      border: 2px solid var(--ink);
-      border-radius: 14px;
-      padding: 12px 14px;
-      box-shadow: 4px 4px 0 var(--ink);
-    }
-
-    .live-box h4 {
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-
-    .live-box p, .live-box li {
-      font-size: 0.88rem;
-      color: var(--ink);
-      font-weight: 700;
-    }
-
+    .live-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .live-meta { font-size: 0.82rem; color: var(--text-muted); }
+    .live-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .live-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+    .live-box h4 { font-size: 0.8rem; color: var(--accent); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .live-box p, .live-box li { font-size: 0.88rem; color: var(--text); }
     .live-box ul { padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
 
-    .band { padding: 68px 22px; border-bottom: 2px solid var(--ink); }
-    .band-inner { max-width: 1060px; margin: 0 auto; }
+    section { padding: 56px 0; }
 
-    .band-hero { background: var(--band-hero); }
-    .band-work { background: var(--band-work); }
-    .band-edu { background: var(--band-edu); }
-    .band-contact { background: var(--band-contact); color: #f8fafc; border-bottom: none; }
-
-    .hero-grid {
+    .hero {
+      padding-top: 76px;
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 36px;
-      align-items: center;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
+      align-items: start;
     }
 
-    .say-hi {
-      font-size: clamp(2.3rem, 4.8vw, 3.6rem);
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      line-height: 1.06;
+    .eyebrow {
+      display: inline-flex;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
       margin-bottom: 16px;
     }
 
-    .lead { font-size: 1.18rem; font-weight: 700; margin-bottom: 12px; }
-    .story { font-size: 1.03rem; color: var(--muted); margin-bottom: 14px; }
+    h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; letter-spacing: -0.025em; margin-bottom: 14px; }
+    .hero-sub { color: var(--text-muted); font-size: 1.02rem; margin-bottom: 12px; }
 
-    .hero-photo-stack { display: flex; flex-direction: column; gap: 14px; }
+    .photo-stack { display: flex; flex-direction: column; gap: 14px; }
 
-    .hero-portrait {
-      background: var(--card);
-      border: 3px solid var(--ink);
-      border-radius: 24px;
-      padding: 16px;
-      box-shadow: 8px 8px 0 var(--ink);
+    .photo-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: var(--shadow);
     }
 
-    .hero-portrait img {
+    .photo-card img.main-photo {
       width: 100%;
       aspect-ratio: 4 / 5;
       object-fit: cover;
       object-position: 50% 18%;
-      border-radius: 16px;
-      border: 2px solid var(--ink);
+      border-radius: 12px;
       display: block;
     }
 
-    .hero-caption {
-      margin-top: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 0.94rem;
-    }
-
-    .hero-secondary {
+    .photo-sub {
       display: grid;
       grid-template-columns: 86px 1fr;
       gap: 12px;
       align-items: center;
-      background: var(--card);
-      border: 2.5px solid var(--ink);
-      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       padding: 10px;
-      box-shadow: 5px 5px 0 var(--ink);
+      box-shadow: var(--shadow);
     }
 
-    .hero-secondary img {
-      width: 86px;
-      height: 64px;
-      object-fit: cover;
-      object-position: 50% 35%;
-      border-radius: 12px;
-      border: 2px solid var(--ink);
-    }
+    .photo-sub img { width: 86px; height: 64px; object-fit: cover; object-position: 50% 35%; border-radius: 10px; }
 
-    .section-kicker {
-      display: inline-block;
-      background: #fff;
-      border: 2px solid var(--ink);
-      border-radius: 999px;
-      padding: 4px 14px;
-      font-size: 0.85rem;
-      font-weight: 900;
-      margin-bottom: 14px;
-      color: var(--ink);
-    }
+    .section-head { margin-bottom: 22px; }
+    .section-title { font-size: 1.55rem; letter-spacing: -0.02em; }
+    .section-desc { color: var(--text-muted); font-size: 0.96rem; }
 
-    h2 {
-      font-size: clamp(1.8rem, 3.4vw, 2.45rem);
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-
-    .sub { font-size: 1.05rem; color: var(--muted); max-width: 66ch; margin-bottom: 26px; }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 22px;
-    }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
 
     .card {
-      background: var(--card);
-      border: 2.5px solid var(--ink);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: 6px 6px 0 var(--ink);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .card h3 { font-size: 1.2rem; font-weight: 900; }
-    .card .meta { font-size: 0.88rem; font-weight: 900; color: var(--accent); }
-    .card p { color: var(--muted); font-size: 0.97rem; flex: 1; }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .meta { font-size: 0.84rem; font-weight: 700; color: var(--accent); }
+    .card h3 { font-size: 1.14rem; }
+    .card p { color: var(--text-muted); font-size: 0.94rem; flex: 1; }
 
     .cap-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--band-hero);
-      border: 2px solid var(--ink);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
 
-    .store-slots {
-      margin-top: 8px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .store-slot {
-      border: 2px dashed var(--ink);
-      border-radius: 12px;
-      padding: 10px;
-      background: var(--paper);
-      font-size: 0.82rem;
-      font-weight: 800;
-      text-align: center;
-    }
-
-    .store-slot span { display: block; color: var(--muted); font-size: 0.76rem; margin-top: 2px; }
+    .store-slots { margin-top: 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .store-slot { border: 1px dashed var(--border); border-radius: 10px; padding: 9px; background: var(--bg-elev); font-size: 0.82rem; font-weight: 600; text-align: center; }
+    .store-slot span { display: block; color: var(--text-muted); font-size: 0.75rem; margin-top: 2px; }
 
     .qr-slot {
-      margin-top: 8px;
-      border: 2px dashed var(--ink);
-      border-radius: 12px;
-      padding: 10px 12px;
+      margin-top: 6px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--band-hero);
+      background: var(--bg-elev);
       font-size: 0.84rem;
-      font-weight: 900;
+      font-weight: 600;
     }
 
     .qr-box {
-      width: 44px;
-      height: 44px;
-      border: 2px solid var(--ink);
-      border-radius: 8px;
-      background: repeating-conic-gradient(var(--ink) 0% 25%, #fff 0% 50%) 0 0 / 10px 10px;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: repeating-conic-gradient(var(--text-muted) 0% 25%, transparent 0% 50%) 0 0 / 10px 10px;
     }
 
-    .pill-wrap { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-    .pill {
-      background: #fff;
-      color: var(--ink);
-      border: 2px solid var(--ink);
-      border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 0.88rem;
-      font-weight: 800;
-    }
-
-    .icon-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 22px;
-    }
+    footer { border-top: 1px solid var(--border); padding: 30px 0 44px; }
+    .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; }
+    .icon-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
 
     .icon-btn {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      background: #fff;
-      color: var(--ink);
-      border: 2px solid #fff;
-      border-radius: 14px;
-      padding: 12px 18px;
-      font-weight: 900;
-      font-size: 0.96rem;
-    }
-
-    .icon-btn:hover { background: var(--band-hero); }
-    .icon-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
-
-    @media (max-width: 840px) {
-      .hero-grid, .live-grid { grid-template-columns: 1fr; }
-      .top-links { display: none; }
-      .menu-btn { display: inline-block; }
-    }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="#who" class="brand">
-        <img src="assets/rk-logo.png" alt="RK" onerror="this.style.display='none'" />
-        <span>Rıdvan KENGER</span>
-      </a>
-      <div class="top-right">
-        <nav class="top-links">
-          <a href="#who">Ben Kimim?</a>
-          <a href="#career">Kariyer</a>
-          <a href="#products">Ürünlerim</a>
-          <a href="#education">Eğitim</a>
-          <a href="#contact">İletişim</a>
-        </nav>
-        <button class="pulse-btn" id="liveToggle" type="button" aria-expanded="false" aria-controls="liveDrawer">Canlı Panel</button>
-        <button class="menu-btn" id="menuBtn" type="button">Menü</button>
-      </div>
-    </div>
-
-    <div class="live-drawer" id="liveDrawer" aria-label="Canlı Bilgi Paneli">
-      <div class="live-inner">
-        <div class="live-head">
-          <strong>Kartal / İstanbul Canlı Bilgi Paneli</strong>
-          <div style="display:flex;gap:10px;align-items:center;">
-            <span class="live-meta" id="liveUpdated">Henüz yenilenmedi</span>
-            <button class="pulse-btn" id="liveRefresh" type="button" style="background:#fff;">Yenile</button>
-          </div>
-        </div>
-        <div class="live-grid">
-          <div class="live-box">
-            <h4>Hava Durumu</h4>
-            <p id="weatherText">Yükleniyor...</p>
-          </div>
-          <div class="live-box">
-            <h4>Döviz Kuru</h4>
-            <p id="fxText">Yükleniyor...</p>
-          </div>
-          <div class="live-box">
-            <h4>Son Dakika (3)</h4>
-            <ul id="newsList">
-              <li>Haber akışı için JSON/proxy adresi tanımlanmadığında bu alan yedek modda kalır.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <nav class="drawer" id="drawer">
-      <a href="#who">Ben Kimim?</a>
-      <a href="#career">Kariyer</a>
-      <a href="#products">Ürünlerim</a>
-      <a href="#education">Eğitim</a>
-      <a href="#contact">İletişim</a>
-    </nav>
-  </header>
-
-  <main>
-    <section id="who" class="band band-hero">
-      <div class="band-inner hero-grid">
-        <div>
-          <h1 class="say-hi">Selam! 👋 Rıdvan ben.</h1>
-          <p class="lead">Erzurum'da doğdum, Tavşanlı'da büyüdüm; şimdi İstanbul'da canlı sistemleri ayakta tutuyorum.</p>
-          <p class="story">
-            1990 yılında Erzurum'da doğdum; 1995'te Kütahya'nın Tavşanlı ilçesine taşındık ve 17 yıl boyunca eğitim-öğretim hayatımın temelini orada attım (evet, "kapanış gecesi" stresine Tavşanlı'da alışmadım ama sabrı oradan öğrendim).
-          </p>
-          <p class="story">
-            2012'de Dumlupınar Üniversitesi Bilgisayar Teknolojileri ve Programlama, 2020'de Anadolu Üniversitesi İşletme ve 2024'te İstanbul Üniversitesi MBA ile yüksek lisansımı tamamladım. Kariyerime İstanbul'da Erlab Software'de Yazılım Test Elemanı olarak başladım; şu an Turkcell Global Bilgi'de Uygulama Operasyonları Uzmanı olarak devam ediyorum.
-          </p>
-          <div class="pill-wrap">
-            <span class="pill">RPA &amp; Otomasyon</span>
-            <span class="pill">Splunk &amp; SolarWinds</span>
-            <span class="pill">PostgreSQL &amp; SQL Server</span>
-          </div>
-        </div>
-
-        <aside class="hero-photo-stack">
-          <div class="hero-portrait">
-            <img src="assets/hero-boğaz.jpeg" alt="Rıdvan KENGER" onerror="this.src='assets/rk-logo.png'" />
-            <div class="hero-caption">
-              <span>Rıdvan KENGER</span>
-              <span>İstanbul</span>
-            </div>
-          </div>
-          <div class="hero-secondary">
-            <img src="assets/gece-kopru.jpeg" alt="İstanbul Boğazı" onerror="this.src='assets/rk-logo.png'" />
-            <div>
-              <strong style="display:block;font-size:0.95rem;">Gece Vardiyası &amp; Sistemler</strong>
-              <span style="font-size:0.84rem;color:var(--muted);">Uygulama Operasyonları</span>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section id="career" class="band band-work">
-      <div class="band-inner">
-        <span class="section-kicker">Kariyer Hayatım</span>
-        <h2>Canlı sistemlerde neler yaptım?</h2>
-        <p class="sub">Test odasından kapanış gecelerine uzanan rollerim.</p>
-        <div class="cards">
-          <article class="card">
-            <span class="meta">2024 – • Turkcell Global Bilgi</span>
-            <h3>Uygulama Operasyonları Uzmanı</h3>
-            <p>Kurumsal uygulamalarda L1.5 destek, finans ekipleriyle cut-off dönemlerinde hızlı çözüm, RPA dokümantasyonu ve SAP ekran desteği.</p>
-          </article>
-          <article class="card">
-            <span class="meta">2015 – 2024 • Turkcell Global Bilgi</span>
-            <h3>Sistem Uzmanı</h3>
-            <p>5.000+ bayi ve kurumsal kullanıcıya SLA odaklı destek; APN/erişim için RPA, log analitiği ve ağ/VPN yönetimi.</p>
-          </article>
-          <article class="card">
-            <span class="meta">2012 – 2014 • Erlab Software</span>
-            <h3>Yazılım Test Elemanı</h3>
-            <p>Canlı öncesi test senaryoları, hata raporlama, kullanıcı eğitimleri ve teslim sonrası teknik destek.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="products" class="band">
-      <div class="band-inner">
-        <span class="section-kicker">Ürünlerim</span>
-        <h2>Oyunlar ve mağaza vitrini</h2>
-        <p class="sub">Mağaza bağlantıları yayınlandığında aşağıdaki alanlara doğrudan eklenecek.</p>
-        <div class="cards">
-          <article class="card">
-            <span class="meta">Oyun Prototipi</span>
-            <h3>Yörünge Kilidi</h3>
-            <p>Tek dokunuşluk zamanlama ve refleks oyunu. Mobil mağaza yayınları hazırlandıkça bağlantılar buraya gelecek.</p>
-            <div class="store-slots">
-              <div class="store-slot">Google Play<span>Yakında gelecek</span></div>
-              <div class="store-slot">App Store<span>Yakında gelecek</span></div>
-            </div>
-            <div class="qr-slot">
-              <div>QR Kod Alanı<br><span style="color:var(--muted);font-weight:700;font-size:0.78rem;">Yakında gelecek</span></div>
-              <div class="qr-box" aria-hidden="true"></div>
-            </div>
-          </article>
-          <article class="card">
-            <span class="meta">Otomasyon</span>
-            <h3>RPA &amp; Rutin Süreçler</h3>
-            <p>Tekrarlayan operasyon adımlarını azaltan robotik akışlar ve iş birimleri için SOP rehberleri.</p>
-          </article>
-          <article class="card">
-            <span class="meta">Veri &amp; İzleme</span>
-            <h3>Log &amp; Raporlama</h3>
-            <p>Veri tabanı kontrolleri, alarm takibi ve problem yönetimi odaklı çalışma alanları.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="education" class="band band-edu">
-      <div class="band-inner">
-        <span class="section-kicker">Eğitim</span>
-        <h2>Üniversite yolculuğum</h2>
-        <p class="sub">Teknoloji temelinden işletme ve MBA'e uzanan üç durak.</p>
-        <div class="cards">
-          <article class="card">
-            <div class="card-top">
-              <div>
-                <span class="meta">2012 • Ön Lisans</span>
-                <h3>Dumlupınar Üniversitesi</h3>
-              </div>
-              <div class="cap-badge" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M2 9l10-5 10 5-10 5-10-5z"/>
-                  <path d="M6 11.5V16c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-4.5"/>
-                </svg>
-              </div>
-            </div>
-            <p>Bilgisayar Teknolojileri ve Programlama</p>
-          </article>
-
-          <article class="card">
-            <div class="card-top">
-              <div>
-                <span class="meta">2020 • Lisans</span>
-                <h3>Anadolu Üniversitesi</h3>
-              </div>
-              <div class="cap-badge" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M2 9l10-5 10 5-10 5-10-5z"/>
-                  <path d="M6 11.5V16c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-4.5"/>
-                </svg>
-              </div>
-            </div>
-            <p>İşletme</p>
-          </article>
-
-          <article class="card">
-            <div class="card-top">
-              <div>
-                <span class="meta">2024 • Yüksek Lisans (MBA)</span>
-                <h3>İstanbul Üniversitesi</h3>
-              </div>
-              <div class="cap-badge" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M2 9l10-5 10 5-10 5-10-5z"/>
-                  <path d="M6 11.5V16c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-4.5"/>
-                </svg>
-              </div>
-            </div>
-            <p>İşletme Yöneticiliği</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <footer id="contact" class="band band-contact">
-      <div class="band-inner">
-        <span class="section-kicker">İletişim</span>
-        <h2>Doğrudan bağlantılar</h2>
-        <div class="icon-grid">
-          <a class="icon-btn" href="mailto:rdvankenger@gmail.com" aria-label="E-posta">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>
-            </svg>
-            <span>Mail</span>
-          </a>
-          <a class="icon-btn" href="https://linkedin.com/in/ridvankenger" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M6.94 8.5H3.56V19.5h3.38V8.5zM5.25 3.5a1.97 1.97 0 100 3.94 1.97 1.97 0 000-3.94zM20.44 13.02c0-2.86-1.53-4.19-3.57-4.19-1.64 0-2.38.9-2.79 1.54V8.5h-3.38c.04.95 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.27-.66.87-1.35 1.89-1.35 1.33 0 1.86 1.01 1.86 2.5v5.88h3.38v-6.86z"/>
-            </svg>
-            <span>LinkedIn</span>
-          </a>
-          <a class="icon-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.11l11.97 15.64z"/>
-            </svg>
-            <span>X</span>
-          </a>
-          <a class="icon-btn" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-            </svg>
-            <span>Instagram</span>
-          </a>
-        </div>
-      </div>
-    </footer>
-  </main>
-
-  <script>
-    const NEWS_ENDPOINT = ""; // İleride { items: [{ title, url }] } dönen JSON/proxy URL yazılabilir.
-
-    const menuBtn = document.getElementById("menuBtn");
-    const drawer = document.getElementById("drawer");
-    menuBtn.addEventListener("click", () => drawer.classList.toggle("open"));
-    drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => drawer.classList.remove("open")));
-
-    const liveToggle = document.getElementById("liveToggle");
-    const liveDrawer = document.getElementById("liveDrawer");
-    const liveRefresh = document.getElementById("liveRefresh");
-    const liveUpdated = document.getElementById("liveUpdated");
-    const weatherText = document.getElementById("weatherText");
-    const fxText = document.getElementById("fxText");
-    const newsList = document.getElementById("newsList");
-
-    let liveLoaded = false;
-
-    async function loadLivePanel() {
-      const weatherReq = fetch(
-        "https://api.open-meteo.com/v1/forecast?latitude=40.889&longitude=29.191&current=temperature_2m,wind_speed_10m&timezone=Europe%2FIstanbul"
-      )
-        .then((r) => (r.ok ? r.json() : Promise.reject()))
-        .then((d) => {
-          const t = d?.current?.temperature_2m;
-          const w = d?.current?.wind_speed_10m;
-          weatherText.textContent = typeof t === "number"
-            ? `${t.toFixed(1)} °C • Rüzgâr ${w ?? "-"} km/s`
-            : "Hava verisi alınamadı.";
-        })
-        .catch(() => {
-          weatherText.textContent = "Hava durumu şu an çekilemedi.";
-        });
-
-      const fxReq = fetch("https://api.frankfurter.app/latest?from=USD&to=TRY")
-        .then((r) => (r.ok ? r.json() : Promise.reject()))
-        .then(async (usdData) => {
-          const eurRes = await fetch("https://api.frankfurter.app/latest?from=EUR&to=TRY");
-          const eurData = eurRes.ok ? await eurRes.json() : null;
-          const usd = usdData?.rates?.TRY;
-          const eur = eurData?.rates?.TRY;
-          const parts = [];
-          if (typeof usd === "number") parts.push(`USD/TRY: ${usd.toFixed(2)}`);
-          if (typeof eur === "number") parts.push(`EUR/TRY: ${eur.toFixed(2)}`);
-          fxText.textContent = parts.length ? parts.join(" • ") : "Kur verisi alınamadı.";
-        })
-        .catch(() => {
-          fxText.textContent = "Döviz kuru şu an çekilemedi.";
-        });
-
-      const newsReq = (async () => {
-        if (!NEWS_ENDPOINT) {
-          newsList.innerHTML = "<li>3 son dakika haberi için CORS uyumlu JSON/proxy kaynağı bağlanmayı bekliyor.</li>";
-          return;
-        }
-        try {
-          const r = await fetch(NEWS_ENDPOINT);
-          const data = await r.json();
-          const items = Array.isArray(data?.items) ? data.items.slice(0, 3) : [];
-          if (!items.length) throw new Error();
-          newsList.innerHTML = items
-            .map((it) => `<li><a href="${it.url || "#top"}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">${it.title}</a></li>`)
-            .join("");
-        } catch {
-          newsList.innerHTML = "<li>Haber akışı şu an okunamadı.</li>";
-        }
-      })();
-
-      await Promise.all([weatherReq, fxReq, newsReq]);
-      liveUpdated.textContent = `Güncellendi: ${new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })}`;
-      liveLoaded = true;
-    }
-
-    liveToggle.addEventListener("click", () => {
-      const open = liveDrawer.classList.toggle("open");
-      liveToggle.setAttribute("aria-expanded", String(open));
-      if (open && !liveLoaded) loadLivePanel();
-    });
-
-    liveRefresh.addEventListener("click", loadLivePanel);
-  </script>
-</body>
-</html>
+      gap: 9px;
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
