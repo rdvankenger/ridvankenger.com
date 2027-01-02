@@ -1291,5 +1291,50 @@
     applyTheme(currentTheme);
     applyLanguage(currentLang);
   </script>
+    <!-- SCROLL İLE AKTİF MENÜ BALONU (SCROLLSPY) -->
+  <script>
+    (function () {
+      const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+      const sectionIds = ["top", "ben-kimim", "kariyer", "egitim", "urunler"];
+      const sections = sectionIds
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      function setActiveLink(id) {
+        navLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+        });
+      }
+
+      function updateActiveOnScroll() {
+        // Sayfanın en altına ulaşıldıysa doğrudan Ürünlerim aktif olsun
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+          setActiveLink("urunler");
+          return;
+        }
+
+        const triggerPoint = window.innerHeight * 0.35;
+        let currentId = "top";
+
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= triggerPoint) {
+            currentId = sec.id;
+          }
+        }
+        setActiveLink(currentId);
+      }
+
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          const id = (link.getAttribute("href") || "").replace("#", "");
+          if (id) setActiveLink(id);
+        });
+      });
+
+      window.addEventListener("scroll", updateActiveOnScroll, { passive: true });
+      updateActiveOnScroll();
+    })();
+  </script>
+
 </body>
 </html>
