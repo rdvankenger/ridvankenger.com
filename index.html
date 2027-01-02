@@ -710,6 +710,55 @@
       .pattern-box-orange, .pattern-box-teal { width: 85%; left: 7%; right: auto; }
       .overlap-title-right, .overlap-title-left { margin: 0; text-align: center; }
     }
+        /* BALON GİBİ ŞİŞEN HOVER EFEKTİ */
+    .nav-right {
+      gap: 12px;
+    }
+
+    .nav-link {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border-bottom: none;
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background-color 0.25s ease,
+                  box-shadow 0.25s ease;
+    }
+
+    .nav-link.active {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.26);
+      transform: scale(1.2);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      position: relative;
+      z-index: 2;
+    }
+
+    .live-btn,
+    .ctrl-btn {
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background-color 0.25s ease,
+                  box-shadow 0.25s ease;
+    }
+
+    .live-btn:hover,
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.2);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      position: relative;
+      z-index: 2;
+    }
+
+    .nav-link:active,
+    .live-btn:active,
+    .ctrl-btn:active {
+      transform: scale(0.95);
+    }
+
   </style>
 </head>
 <body>
