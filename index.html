@@ -83,6 +83,22 @@
     }
 
     .brand {
+      display: inline-flex;
+      align-items: center;
+      transition: transform 0.2s ease;
+    }
+
+    .brand:hover {
+      transform: scale(1.06);
+    }
+
+    .brand-logo {
+      height: 52px; /* Logo boyutu +%25 oranında dengeli */
+      width: auto;
+      display: block;
+    }
+
+    .brand-fallback {
       font-size: 1.35rem;
       font-weight: 700;
       letter-spacing: -0.02em;
@@ -700,7 +716,10 @@
 
   <!-- ÜST BAR -->
   <header class="topbar">
-    <a href="#top" class="brand">Rıdvan</a>
+    <a href="#top" class="brand" aria-label="Rıdvan KENGER Ana Sayfa">
+      <img class="brand-logo" src="assets/Rk_logo3.png" alt="RK Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';" />
+      <span class="brand-fallback" style="display:none;">RK</span>
+    </a>
     <div class="nav-right">
       <a href="#top" class="nav-link active" data-i18n="navHome">Ana Sayfa</a>
       <a href="#ben-kimim" class="nav-link" data-i18n="navAbout">Ben Kimim?</a>
