@@ -758,6 +758,65 @@
     .ctrl-btn:active {
       transform: scale(0.95);
     }
+    /* AKILLI SABİT ÜST BAR (SMART STICKY) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: padding 0.28s ease, background-color 0.28s ease,
+                  box-shadow 0.28s ease, backdrop-filter 0.28s ease;
+    }
+
+    .brand-logo {
+      transition: height 0.28s ease;
+    }
+
+    .topbar.scrolled {
+      padding: 12px 60px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+    }
+
+    html[data-theme="dark"] .topbar.scrolled {
+      background: rgba(15, 23, 42, 0.78);
+      border-bottom-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .topbar.scrolled .brand-logo {
+      height: 52px;
+    }
+
+    /* Menüden bir bölüme tıklayınca başlık üst barın altında kalmasın */
+    section, #ben-kimim {
+      scroll-margin-top: 84px;
+    }
+
+    /* Canlı Panel aşağıdayken açılırsa üst barın hemen altında dursun */
+    .live-drawer {
+      position: sticky;
+      top: 78px;
+      z-index: 90;
+    }
+
+    @media (max-width: 960px) {
+      .topbar.scrolled {
+        padding: 10px 22px;
+      }
+      .topbar.scrolled .brand-logo {
+        height: 44px;
+      }
+    }
+    /* AKILLI SABİT BAR SCROLL KONTROLÜ */
+    const topbar = document.querySelector(".topbar");
+    function handleScroll() {
+      if (!topbar) return;
+      topbar.classList.toggle("scrolled", window.scrollY > 40);
+    }
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
 
   </style>
 </head>
